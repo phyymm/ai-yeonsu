@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>찾아가는 A+++ 직무연수</title>
+<!--
+  lesson-slides HTML 틀 — 한 파일로 끝나는 수업 자료(16:9, 1280×720).
+  · 슬라이드 = <section class="slide 종류"> 하나. 머리(단원·제목)는 매 장 같은 자리에 온다.
+  · 넘기기: →/스페이스/클릭 버튼(다음 단계 → 다음 장), ←(이전), Home/End, 주소 #5 = 5번 장.
+  · 수업 도구: S 스포트라이트(마우스로 이동, 휠로 크기, 클릭으로 고정) · Z 확대(누른 뒤 볼 곳을 클릭, 다시 Z로 해제)
+               T 타이머(남은 5분·1분에 색이 바뀜) · A 퀴즈 정답 보기 · N 발표자 노트 · G 전체 보기 · F 전체 화면
+  · 인쇄/PDF: 한 장 = 한 쪽, 숨긴 단계와 정답까지 모두 펼쳐서 찍힌다(tools/html-to-pdf.sh).
+  · 색은 :root 의 --key 하나만 바꾼다(학교·과목 색). 강조는 그 색 안에서만.
+  · 글꼴: 본문 Pretendard(인터넷 필요, 없으면 Apple SD Gothic Neo / 맑은 고딕).
+          과목 느낌이 필요하면 --font-title 만 바꾼다(예: 국어·역사 → "Noto Serif KR", Google Fonts 링크 추가).
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root {
+  --key:   #1E5BD6;                                          /* 열쇠 색 하나. 이것만 바꾼다 */
+  --key-soft: color-mix(in srgb, var(--key) 10%, #fff);       /* 열쇠 색의 옅은 판 */
+  --key-mid:  color-mix(in srgb, var(--key) 45%, #fff);
+  --ink:   #15171C;
+  --muted: #6B7280;
+  --faint: #C9CED6;
+  --line:  #E6E9EE;
+  --band:  #15171C;                                           /* 아래 띠. 다른 색을 넣으면 시선을 뺏긴다 */
+  --ok:    #12805C;   --no: #C2410C;                          /* 퀴즈 맞음·틀림에만 쓴다 */
+  --font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --font-title: var(--font);
+  --pad: 64px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #E9EBEF; color: var(--ink); font-family: var(--font); }
+body { -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word; }
+button { font: inherit; color: inherit; }
+
+/* ── 슬라이드 뼈대: 위 작은 줄 / 머리(단원·제목·부제) / 본문 / 아래 띠 ───── */
+.slide { width: 1280px; height: 720px; background: #fff; position: relative; overflow: hidden; font-size: 22pt; line-height: 1.45; }
+.meta { position: absolute; top: 26px; left: var(--pad); right: var(--pad); display: flex; gap: 18px;
+        font-size: 11pt; color: var(--muted); letter-spacing: .02em; z-index: 3; }
+.meta .page { margin-left: auto; }
+.head { position: absolute; top: 70px; left: var(--pad); right: var(--pad); z-index: 3; }
+.kicker { font-size: 14pt; font-weight: 700; color: var(--key); letter-spacing: .02em; }
+.title  { font-family: var(--font-title); font-size: 30pt; font-weight: 800; line-height: 1.25; margin-top: 6px; letter-spacing: -.01em; }
+.sub    { font-size: 16pt; color: var(--muted); margin-top: 6px; }
+.body   { position: absolute; top: 214px; left: var(--pad); right: var(--pad); bottom: 64px; z-index: 2; }
+.slide.has-band .body { bottom: 120px; }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: var(--band); color: #fff;
+        display: flex; align-items: center; gap: 20px; padding: 0 var(--pad); font-size: 17pt; z-index: 3; }
+.band b { color: var(--key-mid); font-weight: 700; }
+
+/* 빅 · 미디엄 · 스몰: 한 장에 크기 세 단계. 같은 크기로 늘어놓지 않는다 */
+.big    { font-size: 54pt; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
+.medium { font-size: 24pt; font-weight: 600; line-height: 1.4; }
+.small  { font-size: 15pt; color: var(--muted); line-height: 1.5; }
+.key  { color: var(--key); }
+.thin { font-weight: 300; }              /* 열쇠말만 굵게, 나머지는 얇게 */
+mark  { background: linear-gradient(transparent 58%, var(--key-soft) 58%); color: inherit; padding: 0 2px; }
+
+/* 흰 바탕이 비어 보일 때: 관련 그림을 옅게 + 위아래 흰 그라데이션 */
+.ghost { position: absolute; z-index: 1; opacity: .16; pointer-events: none; }
+.fade-tb::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(#fff 0, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 70%, #fff 100%); }
+
+/* 사진: 크게 쓰고, 글자 쪽에 그라데이션 덮개. 잘린 사진은 테두리 안에 */
+.photo { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.shade-left::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(10,12,16,.82) 0, rgba(10,12,16,.55) 42%, rgba(10,12,16,0) 75%); }
+.on-dark { color: #fff; }
+.on-dark .meta, .on-dark .sub, .on-dark .small { color: rgba(255,255,255,.72); }
+.on-dark .title { color: #fff; }
+.on-dark .kicker { color: var(--key-mid); }
+.framed { border: 10px solid #fff; box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(0,0,0,.08); }
+
+/* ── 표지 ── */
+.cover .head { top: 210px; right: 520px; }
+.cover .title { font-size: 46pt; line-height: 1.18; }
+.cover .sub { font-size: 18pt; margin-top: 18px; }
+.cover .rule { width: 64px; height: 5px; background: var(--key); margin: 30px 0 22px; border-radius: 3px; }
+.cover .who { font-size: 15pt; color: var(--muted); }
+
+/* ── 개요(암호화): 열쇠말 3~4개만 크게, 설명은 말로 ── */
+.keys { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 28px; height: 100%; align-items: stretch; }
+.keys .k { border-top: 4px solid var(--line); padding-top: 22px; display: flex; flex-direction: column; }
+.keys .k .no { font-size: 14pt; font-weight: 700; color: var(--muted); }
+.keys .k .word { font-size: 64pt; font-weight: 800; line-height: 1.05; margin: auto 0 14px; color: var(--faint); letter-spacing: -.02em; }
+.keys .k .hint { font-size: 17pt; color: var(--faint); margin-bottom: 24px; }
+.keys .k.on { border-top-color: var(--key); }
+.keys .k.on .no { color: var(--key); }
+.keys .k.on .word { color: var(--ink); }
+.keys .k.on .hint { color: var(--muted); }
+.keys.all .k .word { color: var(--ink); } .keys.all .k .hint { color: var(--muted); } .keys.all .k { border-top-color: var(--key); }
+
+/* ── 한 가지 설명: 왼쪽 큰 말, 오른쪽 그림 ── */
+.point .body { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.point .body .medium { margin-top: 18px; }
+.point .body .small { margin-top: 16px; }
+
+/* ── 단계(차례로 나타남) ── */
+.flow { display: flex; align-items: stretch; gap: 0; height: 100%; }
+.flow .st { flex: 1; background: var(--key-soft); border-radius: 18px; padding: 26px 26px 22px; display: flex; flex-direction: column; }
+.flow .st .n { font-size: 14pt; font-weight: 700; color: var(--key); }
+.flow .st .t { font-size: 25pt; font-weight: 800; margin: 6px 0 10px; line-height: 1.25; }
+.flow .st .d { font-size: 16pt; color: #3F4652; line-height: 1.5; }
+.flow .st .art { margin-top: auto; height: 120px; display: grid; place-items: center; }
+.flow .arrow { width: 44px; display: grid; place-items: center; color: var(--key-mid); font-size: 26pt; font-weight: 300; }
+
+/* ── 비교 카드 ── */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; height: 100%; }
+.card { border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; }
+.card .art { height: 150px; display: grid; place-items: center; background: #F7F8FA; border-radius: 12px; margin-bottom: 16px; }
+.card .t { font-size: 24pt; font-weight: 800; }
+.card .d { font-size: 15pt; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+.card.pick { border-color: var(--key); box-shadow: 0 0 0 2px var(--key) inset; }
+
+/* ── 직접 해 보기(조절 막대) ── */
+.explore .body { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+.ex-stage { height: 380px; border-radius: 20px; background: #F5F7FA; display: grid; place-items: center; position: relative; overflow: hidden; }
+.ex-read { font-size: 15pt; color: var(--muted); }
+.ex-value { font-size: 60pt; font-weight: 800; line-height: 1; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+.ex-state { font-size: 30pt; font-weight: 800; color: var(--key); }
+.ex-say { font-size: 16pt; color: #3F4652; margin-top: 10px; min-height: 3em; }
+input[type=range].ex-input { -webkit-appearance: none; appearance: none; width: 100%; height: 10px; border-radius: 6px; margin-top: 26px;
+  background: linear-gradient(90deg, #8CC4FF, var(--key), #E4572E); outline: none; cursor: pointer; }
+input[type=range].ex-input::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; border-radius: 50%; background: #fff;
+  border: 3px solid var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+.ex-scale { display: flex; justify-content: space-between; font-size: 12pt; color: var(--muted); margin-top: 8px; }
+
+/* ── 퀴즈 ── */
+.quiz .body { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; align-content: start; }
+.quiz .q { grid-column: 1 / -1; font-size: 26pt; font-weight: 700; margin-bottom: 10px; }
+.opt { text-align: left; background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 18px 22px; font-size: 20pt;
+       cursor: pointer; display: flex; gap: 16px; align-items: center; transition: border-color .15s, background .15s; }
+.opt .mk { width: 40px; height: 40px; flex: none; border-radius: 50%; background: #F1F3F6; display: grid; place-items: center; font-weight: 800; font-size: 16pt; color: var(--muted); }
+.opt:hover { border-color: var(--key-mid); }
+.opt.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 8%, #fff); }
+.opt.right .mk { background: var(--ok); color: #fff; }
+.opt.wrong { border-color: var(--no); background: color-mix(in srgb, var(--no) 6%, #fff); }
+.opt.wrong .mk { background: var(--no); color: #fff; }
+.why { grid-column: 1 / -1; font-size: 17pt; color: #3F4652; border-left: 4px solid var(--ok); padding: 6px 0 6px 18px; margin-top: 8px; visibility: hidden; }
+.quiz.revealed .why { visibility: visible; }
+
+/* ── 정리 ── */
+.recap ol { list-style: none; counter-reset: r; display: grid; gap: 22px; }
+.recap ol li { counter-increment: r; display: grid; grid-template-columns: 64px 1fr; align-items: baseline; font-size: 24pt; font-weight: 600; }
+.recap ol li::before { content: counter(r, decimal-leading-zero); font-size: 18pt; font-weight: 800; color: var(--key); }
+.recap ol li .small { display: block; grid-column: 2; margin-top: 2px; }
+
+/* ── 나타나기 단계 ── */
+.step { transition: opacity .35s ease, transform .35s ease; }
+.step:not(.shown) { opacity: 0; transform: translateY(10px); pointer-events: none; }
+
+/* 발표자 노트: 화면·PDF에 안 보임, N 키 */
+aside.notes { display: none; }
+
+/* ── 화면 보기 ─────────────────────────────── */
+@media screen {
+  .deck { position: fixed; inset: 0; transition: transform .35s ease; }
+  .deck .slide { position: absolute; left: 50%; top: 50%; display: none; box-shadow: 0 6px 30px rgba(0,0,0,.16); }
+  .deck .slide.current { display: block; animation: enter .4s ease; }
+  @keyframes enter { from { opacity: 0; } to { opacity: 1; } }
+  body.grid-view { overflow: auto; }
+  body.grid-view .deck { position: static; display: flex; flex-wrap: wrap; gap: 20px; padding: 24px; justify-content: center; transform: none !important; }
+  body.grid-view .deck .slide { display: block; position: relative; left: auto; top: auto; zoom: .28; cursor: pointer; transform: none !important; animation: none; }
+  body.grid-view .deck .slide .step { opacity: 1; transform: none; }
+  body.grid-view .deck .slide.current { outline: 10px solid var(--key); }
+  .notes-panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; background: rgba(18,18,20,.94); color: #fff;
+                 font-size: 16px; line-height: 1.65; padding: 16px 24px; display: none; z-index: 20; white-space: pre-line; }
+  body.show-notes .notes-panel { display: block; }
+  .spot { position: fixed; inset: 0; z-index: 15; display: none; cursor: crosshair;
+          background: radial-gradient(circle var(--r, 150px) at var(--x, 50%) var(--y, 50%), transparent 97%, rgba(0,0,0,.78) 100%); }
+  body.spotlight .spot { display: block; }
+  body.zoom-pick .deck { cursor: zoom-in; }
+  .timer { position: fixed; left: 16px; bottom: 14px; z-index: 16; font: 700 15px/1 var(--font); font-variant-numeric: tabular-nums;
+           padding: 9px 14px; border-radius: 999px; background: rgba(21,23,28,.82); color: #fff; display: none; }
+  body.timing .timer { display: block; }
+  .timer.warn { background: #B45309; }
+  .timer.last { background: #B91C1C; animation: pulse 1s ease-in-out infinite; }
+  .timer.over { background: #B91C1C; }
+  @keyframes pulse { 50% { transform: scale(1.08); } }
+  .hint-bar { position: fixed; right: 16px; bottom: 14px; z-index: 16; font: 12px/1 var(--font); color: #8A919C; }
+}
+
+/* ── 인쇄 / PDF: 한 장 = 한 쪽, 숨긴 것까지 모두 ── */
+@page { size: 13.333in 7.5in; margin: 0; }
+@media print {
+  html, body { background: #fff; }
+  .deck { transform: none !important; }
+  .slide { break-after: page; page-break-after: always; transform: none !important; box-shadow: none !important; }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  .step { opacity: 1 !important; transform: none !important; }
+  .why { visibility: visible !important; }
+  .opt[data-correct] { border-color: var(--ok); }
+  .notes-panel, .spot, .timer, .hint-bar { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ── 이 연수에서 더한 부품 (색은 --key 안에서만) ── */
+.pill { display: inline-block; color: var(--ink); font-size: 15pt; font-weight: 700; white-space: nowrap; }
+.pill.solid { color: var(--ink); }
+.flow .st .t { font-size: 23pt; }
+.flow .st { flex: 1 1 0; min-width: 0; }
+.steps:not(.with-prompt) .flow .st .d { font-size: 19pt; }
+.keys[style*="--n:4"] .k .word { font-size: 50pt; }
+.slide.full img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.qr-box { justify-self: center; display: grid; justify-items: center; gap: 14px; }
+.qr-box::before { content: ""; grid-area: 1 / 1; width: 280px; height: 280px; border-radius: 18px; background: var(--key-soft); }
+.qr-box img { grid-area: 1 / 1; width: 260px; height: 260px; align-self: center; }
+.qr-url { font-size: 20pt; font-weight: 700; color: var(--key); }
+.skip { border-collapse: collapse; font-size: 19pt; justify-self: stretch; }
+.skip th { text-align: left; color: var(--key); font-weight: 700; padding: 16px 24px 16px 0; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.skip td { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.prompt { background: #F3F4F6; border: 1.5px solid #D5D9E0; border-radius: 18px; padding: 26px 30px; font-size: 17pt; line-height: 1.6; white-space: pre-line; }
+.prompt b { color: var(--key); }
+.search { display: grid; gap: 12px; }
+.search-bar { border: 2px solid var(--key); border-radius: 999px; padding: 14px 24px; font-size: 17pt; font-weight: 600; }
+.search-row { font-size: 16pt; color: var(--faint); padding: 10px 24px; border-bottom: 1px solid var(--line); }
+.search-row.ok { color: var(--ink); }
+.search-row.ok::before { content: "✓ "; color: var(--key); font-weight: 800; }
+.shot { height: 250px; border-radius: 12px; background: #F7F8FA; margin-bottom: 16px; display: grid; place-items: center; overflow: hidden; }
+.shot img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.ph { color: var(--muted); font-size: 13pt; border: 2px dashed var(--line); border-radius: 12px; padding: 14px 18px; text-align: center; }
+.shot:has(img) .ph, .phone:has(video) .ph { display: none; }
+.phone { display: grid; place-items: center; } .phone .ph { margin: 14px; }
+.phone { width: 230px; height: 410px; justify-self: center; border-radius: 26px; background: var(--key-soft); border: 6px solid var(--ink); overflow: hidden; }
+.phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 복사 버튼과 자료 장 */
+.copy-btn { display: inline-block; padding: 10px 22px; border-radius: 999px; background: var(--key); color: #fff; border: 2px solid var(--key);
+            font: inherit; font-size: 15pt; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.copy-btn, .link-btn, .res-grid a, .opt { cursor: pointer; transition: background .15s, color .15s, border-color .15s, transform .1s, box-shadow .15s; }
+.copy-btn:hover { background: color-mix(in srgb, var(--key) 78%, #000); border-color: color-mix(in srgb, var(--key) 78%, #000); box-shadow: 0 3px 10px rgba(0,0,0,.18); }
+.band .copy-btn:hover { background: var(--key-soft); border-color: var(--key-soft); color: var(--key); }
+.copy-btn:active, .link-btn:active, .res-grid a:active, .opt:active { transform: scale(.96); }
+.res-grid a:hover .no { background: #fff; color: var(--key); }
+.copy-btn.done { background: #fff; color: var(--key); }
+.band .copy-btn { margin-left: 14px; background: #fff; color: var(--key); border-color: #fff; font-size: 14pt; padding: 6px 18px; }
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+.point .body > div > .copy-btn, .search .copy-btn { margin-top: 20px; justify-self: start; }
+.res { grid-template-columns: 1.3fr 1fr !important; align-items: start; }
+.res-h { font-size: 15pt; font-weight: 700; color: var(--key); margin: 0 0 10px; }
+.res-grid { display: grid; gap: 10px; }
+.res-grid.c3 { grid-template-columns: repeat(3, 1fr); }
+.res-grid.c2 { grid-template-columns: repeat(2, 1fr); }
+.res-grid a { display: block; padding: 12px 14px; border-radius: 12px; background: var(--key-soft); color: var(--ink); font-size: 14pt; font-weight: 600; text-decoration: none; }
+.res-grid a:hover { background: var(--key); color: #fff; }
+@media print { .copy-btn { display: none; } }
+.prompt.sp { font-size: 14pt; padding: 16px 22px; line-height: 1.55; }
+.with-prompt .body { display: flex; flex-direction: column; gap: 16px; }
+.with-prompt .flow .st { padding: 14px 20px; }
+.with-prompt .flow .st .t { font-size: 19pt; margin: 2px 0 4px; }
+.with-prompt .flow .st .d { font-size: 13pt; }
+.with-prompt .flow .st .art { height: auto; margin-top: auto; padding-top: 10px; }
+.with-prompt .flow .st .copy-btn { font-size: 13pt; padding: 6px 16px; }
+.stack { display: grid; gap: 14px; align-self: center; }
+.cols3 { grid-template-columns: 1.45fr 1fr 1fr !important; align-items: start !important; align-content: start; gap: 22px !important; }
+.link-btn { display: inline-block; padding: 9px 20px; border-radius: 999px; background: #fff; border: 2px solid var(--key); color: var(--key);
+            font-size: 15pt; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.link-btn:hover { background: var(--key); color: #fff; }
+.link-btn.sm { font-size: 11pt; padding: 3px 12px; margin-left: 8px; vertical-align: middle; }
+.link-bar { position: absolute; right: 28px; bottom: 22px; display: flex; gap: 12px; z-index: 2; }
+.link-bar .link-btn { box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+.res-grid.c4 { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.res-grid.c4 a { font-size: 17pt; padding: 18px 20px; }
+.survey { gap: 18px; }
+.survey a { font-size: 20pt; padding: 26px 28px; display: flex; align-items: center; gap: 16px; }
+.survey .no { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--key); color: #fff; font-size: 16pt; flex: none; }
+@media print { .link-bar { display: none; } }
+.has-copy { position: relative; padding-bottom: 52px !important; }
+.copy-btn.in { position: absolute; bottom: 12px; right: 14px; font-size: 12pt; padding: 5px 14px; }
+.todo { list-style: none; counter-reset: t; margin: 0; padding: 0; }
+.todo li { counter-increment: t; position: relative; padding-left: 44px; font-size: 20pt; line-height: 1.45; margin-bottom: 22px; }
+.todo li::before { content: counter(t); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; border-radius: 50%; background: var(--key); color: #fff; font-size: 14pt; font-weight: 700; display: grid; place-items: center; }
+.shorts-prompts { display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 18px; align-items: start; }
+.shorts-prompts.two { grid-template-columns: 1.5fr 1fr; }
+.shorts-prompts .res-h { font-size: 13pt; margin-bottom: 6px; }
+.shorts-prompts .prompt.sp { font-size: 11.5pt; padding: 10px 16px; line-height: 1.45; }
+.cols3 .prompt.sp { font-size: 12.5pt; padding: 14px 18px; margin-bottom: 14px; }
+a.band-link { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; transition: opacity .15s; }
+a.band-link:hover { opacity: .75; }
+.shorts-tight .flow .st { padding: 12px 18px; }
+.shorts-tight .flow .st .t { font-size: 17pt; }
+.shorts-tight .flow .st .d { font-size: 12.5pt; }
+.shorts-tight .flow .st .n { font-size: 12pt; }
+.shorts-tight .shorts-prompts.two { grid-template-columns: 1fr 1.2fr; gap: 14px; }
+.shorts-tight .shorts-prompts .prompt.sp { font-size: 10.5pt; line-height: 1.4; padding: 8px 14px; }
+.shorts-tight .shorts-prompts .has-copy { padding-bottom: 44px; }
+.shorts-tight .shorts-prompts .copy-btn.in { bottom: 8px; }
+.deck-nav { position: fixed; right: 18px; bottom: 16px; display: flex; gap: 10px; z-index: 50; }
+.deck-nav button { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #D5D9E0; background: rgba(255,255,255,.9); color: var(--ink);
+  font-size: 22px; line-height: 1; cursor: pointer; opacity: .6; box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: opacity .15s, background .15s, transform .1s; touch-action: manipulation; }
+.deck-nav button:hover { opacity: 1; background: var(--key); color: #fff; border-color: var(--key); }
+.deck-nav button:active { transform: scale(.94); }
+@media (hover: none) { .deck-nav button { opacity: .85; } }
+body.grid-view .deck-nav { display: none; }
+@media print { .deck-nav { display: none !important; } }
+</style>
+</head>
+<body data-minutes="60">
+<main class="deck">
+
+<!-- ═════════ 2026년 찾아가는 A+++ 디지털 교육 역량 강화 직무연수 (60분, 데레사여고·신라중 공용) ═════════
+     단계 번호(참가자 기준) 1 오디오 · 2 디자인 · 3 슬라이드 · 4 캔바 = 연수 계획의 ① · ⑤ · ④ · ⑥
+     프롬프트 원문은 scratchpad prompts.json → 빌드 때 #prompt-bank로 들어간다. 미리 만든 파일은 `시연자료/` 폴더에 둔다. -->
+
+<!-- 1. 표지 -->
+<section class="slide cover fade-tb">
+  <svg class="ghost" style="right:60px; top:150px; width:520px; opacity:.14" viewBox="0 0 260 160" aria-hidden="true">
+    <g fill="var(--key)">
+      <rect x="0" y="62" width="14" height="36" rx="7"/><rect x="26" y="40" width="14" height="80" rx="7"/>
+      <rect x="52" y="12" width="14" height="136" rx="7"/><rect x="78" y="48" width="14" height="64" rx="7"/>
+      <rect x="104" y="26" width="14" height="108" rx="7"/><rect x="130" y="56" width="14" height="48" rx="7"/>
+      <rect x="156" y="34" width="14" height="92" rx="7"/><rect x="182" y="6" width="14" height="148" rx="7"/>
+      <rect x="208" y="44" width="14" height="72" rx="7"/><rect x="234" y="64" width="14" height="32" rx="7"/>
+    </g>
+  </svg>
+  <div class="head">
+    <div class="kicker">2026년 찾아가는 A+++ 디지털 교육 역량 강화 직무연수</div>
+    <h1 class="title">지도서 한 단원,<br>한 시간이면<br>어디까지 만들까?</h1>
+    <p class="sub">AI 오디오 → 슬라이드 → 캔바 수정본, 60초 숏츠</p>
+    <div class="rule"></div>
+    <div class="who">강사 이도엽 (데레사여자고등학교)</div>
+  </div>
+  <aside class="notes">0:00 (3분) 인사. "오늘은 듣기보다 누르기가 많습니다. 버튼 네 번이면 됩니다."
+T 키로 60분 타이머 시작.</aside>
+</section>
+
+<!-- 2. 시작: 안내 페이지 -->
+<section class="slide point">
+  <div class="head">
+    <div class="kicker">시작</div>
+    <h2 class="title">이 자료를 내 컴퓨터에서 열어 주세요</h2>
+  </div>
+  <div class="body">
+    <div>
+      <div class="big key">탭 3개</div>
+      <p class="medium">제미나이 노트북 · 제미나이 · 캔바</p>
+      <p class="small">프롬프트는 장마다 있는 복사 버튼으로, 실습 파일은 다음 장에서.</p>
+    </div>
+    <div class="qr-box">
+      <img src="시연자료/안내_QR.png" alt="이 자료 QR" onerror="this.remove()">
+      <div class="qr-url" data-guide-url></div>
+    </div>
+  </div>
+  <aside class="notes">QR과 짧은 주소는 확정 뒤 넣는다: 시연자료/안내_QR.png 파일, 아래 script의 GUIDE_URL.
+옆 사람 화면으로 같이 봐도 된다. 탭은 세 개만 열게 한다.</aside>
+</section>
+
+<!-- 2-1. 과목별 실습 파일 -->
+<section class="slide point">
+  <div class="head">
+    <div class="kicker">시작</div>
+    <h2 class="title">내 과목 파일을 받아 두세요</h2>
+  </div>
+  <div class="body">
+    <div class="res-grid c4" style="grid-column:1/-1"><a href="실습자료_소단원/AI연수 실습자료 지도서(공통국어1).pdf" target="_blank" rel="noopener">공통국어1</a><a href="실습자료_소단원/AI연수 실습자료 지도서(공통수학1).pdf" target="_blank" rel="noopener">공통수학1</a><a href="실습자료_소단원/AI연수 실습자료 지도서(공통영어1).pdf" target="_blank" rel="noopener">공통영어1</a><a href="실습자료_소단원/AI연수 실습자료 지도서(통합사회1).pdf" target="_blank" rel="noopener">통합사회1</a><a href="실습자료_소단원/AI연수 실습자료 지도서(통합과학1).pdf" target="_blank" rel="noopener">통합과학1</a><a href="실습자료_소단원/AI연수 실습자료 지도서(한국사1).pdf" target="_blank" rel="noopener">한국사1</a><a href="실습자료_소단원/AI연수 실습자료 지도서(음악).pdf" target="_blank" rel="noopener">음악</a><a href="실습자료_소단원/AI연수 실습자료 지도서(미술).pdf" target="_blank" rel="noopener">미술</a><a href="실습자료_소단원/AI연수 실습자료 지도서(체육1).pdf" target="_blank" rel="noopener">체육1</a><a href="실습자료_소단원/AI연수 실습자료 지도서(일본어).pdf" target="_blank" rel="noopener">일본어</a><a href="실습자료_소단원/AI연수 실습자료 지도서(정보).pdf" target="_blank" rel="noopener">정보</a><a href="실습자료_소단원/AI연수 실습자료 지도서(인간과철학).pdf" target="_blank" rel="noopener">인간과철학</a></div>
+  </div>
+  <aside class="notes">숏.한국 판은 과목 파일을 구글 드라이브 내려받기 링크로 바꿔 올린다(publish_web.py). 도구 바로가기는 각 장의 ↗ 버튼, 설문은 마지막 장.</aside>
+</section>
+
+<!-- 3. 예고: 열쇠 4개 -->
+<section class="slide overview has-band">
+  <div class="head">
+    <div class="kicker">오늘의 열쇠</div>
+    <h2 class="title">직접 네 번 누르고 마지막은 구경합니다</h2>
+  </div>
+  <div class="body">
+    <div class="keys all" style="--n:4">
+      <div class="k"><div class="no">1단계</div><div class="word">오디오</div><div class="hint">듣는 자료</div></div>
+      <div class="k"><div class="no">2단계</div><div class="word">디자인</div><div class="hint">색과 글꼴 뽑기</div></div>
+      <div class="k"><div class="no">3단계</div><div class="word">슬라이드</div><div class="hint">보는 자료</div></div>
+      <div class="k"><div class="no">4단계</div><div class="word">캔바</div><div class="hint">내 말로 고치기</div></div>
+    </div>
+  </div>
+  <div class="band">시연 <b>오디오를 글로 · 60초 숏츠</b></div>
+  <aside class="notes">단어만 읽는다. 프롬프트는 장마다 복사 버튼이 있다고 말한다.</aside>
+</section>
+
+<!-- 4. 핵심: 한 번 넣고 계속 뽑는다 -->
+<section class="slide point has-band">
+  <div class="head">
+    <div class="kicker">오늘의 핵심</div>
+    <h2 class="title">한 번 넣어 둔 자료로 수업 자료를 계속 만든다</h2>
+  </div>
+  <div class="body">
+    <div>
+      <div class="big key">한 번 넣고</div>
+      <p class="medium">오디오도 슬라이드도 영상도 같은 노트북에서 만든다</p>
+      <p class="small">다음 차시에는 프롬프트의 [단원]만 바꿔 다시 누르면 됩니다.</p>
+    </div>
+    <svg viewBox="0 0 420 300" role="img" aria-label="노트북 하나에서 오디오, 슬라이드, 영상으로 화살표가 나가는 그림">
+      <rect x="20" y="95" width="120" height="110" rx="14" fill="var(--key)"/>
+      <text x="80" y="146" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">노트북</text>
+      <text x="80" y="172" text-anchor="middle" font-size="14" fill="#fff" opacity=".85">지도서 한 단원</text>
+      <g stroke="var(--key-mid)" stroke-width="3" fill="none">
+        <path d="M140 130 C200 130 210 60 270 60"/><path d="M140 150 L270 150"/><path d="M140 170 C200 170 210 240 270 240"/></g>
+      <g font-size="19" font-weight="700" fill="var(--ink)">
+        <rect x="270" y="38" width="130" height="44" rx="22" fill="var(--key-soft)"/><text x="335" y="67" text-anchor="middle">오디오</text>
+        <rect x="270" y="128" width="130" height="44" rx="22" fill="var(--key-soft)"/><text x="335" y="157" text-anchor="middle">슬라이드</text>
+        <rect x="270" y="218" width="130" height="44" rx="22" fill="var(--key-soft)"/><text x="335" y="247" text-anchor="middle">영상</text></g>
+    </svg>
+  </div>
+  <div class="band">실습 파일 <b>지도서 소단원 12과목</b> · 내 자료를 써도 됩니다</div>
+  <aside class="notes">오늘 만든 노트북은 지우지 말라고 한다. 다음 차시에는 같은 노트북에서 프롬프트의 [단원]만 바꾸면 된다.
+(강사 메모: 파일을 통째로 넣는 방식은 강사 쪽 준비 변화라 따로 말하지 않는다. 소스 하나 한도 50만 단어·200MB.)</aside>
+</section>
+
+<!-- 6. Penz 가입 안내: 2차 발표(레드화이트) 4~17장을 그대로 그림으로 -->
+<section class="slide full"><img src="시연자료/penz/가입_04.png" alt="Penz 가입 안내 4"><div class="link-bar"><a class="link-btn" href="https://edupass.neisplus.kr/nxuiPtl/index.html" target="_blank" rel="noopener">교육디지털원패스 ↗</a><a class="link-btn" href="https://www.penz.kr/" target="_blank" rel="noopener">Penz ↗</a></div><aside class="notes">0:03 가입 권유(3분). 미리 가입하신 분이 많으면 4·5장만 보고 넘어간다. 나머지는 G(전체 보기)로 건너뛸 수 있다.</aside></section>
+<section class="slide full"><img src="시연자료/penz/가입_05.png" alt="Penz 가입 안내 5"><aside class="notes">Penz 가입 안내 5장 (2차 발표 원본).</aside></section>
+<section class="slide full"><img src="시연자료/penz/가입_06.png" alt="Penz 가입 안내 6"><aside class="notes">Penz 가입 안내 6장 (2차 발표 원본).</aside></section>
+<section class="slide full"><img src="시연자료/penz/가입_07.png" alt="Penz 가입 안내 7"><aside class="notes">Penz 가입 안내 7장 (2차 발표 원본).</aside></section>
+<section class="slide full"><img src="시연자료/penz/가입_08.png" alt="Penz 가입 안내 8"><aside class="notes">Penz 가입 안내 8장 (2차 발표 원본).</aside></section>
+<section class="slide full"><img src="시연자료/penz/가입_09.png" alt="Penz 가입 안내 9"><aside class="notes">Penz 가입 안내 9장 (2차 발표 원본).</aside></section>
+<section class="slide full"><img src="시연자료/penz/가입_10.png" alt="Penz 가입 안내 10"><aside class="notes">Penz 가입 안내 10장 (2차 발표 원본).</aside></section>
+<section class="slide full"><img src="시연자료/penz/가입_11.png" alt="Penz 가입 안내 11"><aside class="notes">Penz 가입 안내 11장 (2차 발표 원본).</aside></section>
+<section class="slide full"><img src="시연자료/penz/가입_12.png" alt="Penz 가입 안내 12"><aside class="notes">Penz 가입 안내 12장 (2차 발표 원본).</aside></section>
+<section class="slide full"><img src="시연자료/penz/가입_13.png" alt="Penz 가입 안내 13"><aside class="notes">Penz 가입 안내 13장 (2차 발표 원본).</aside></section>
+<section class="slide full"><img src="시연자료/penz/가입_14.png" alt="Penz 가입 안내 14"><aside class="notes">Penz 가입 안내 14장 (2차 발표 원본).</aside></section>
+<section class="slide full"><img src="시연자료/penz/가입_15.png" alt="Penz 가입 안내 15"><aside class="notes">Penz 가입 안내 15장 (2차 발표 원본).</aside></section>
+<section class="slide full"><img src="시연자료/penz/가입_16.png" alt="Penz 가입 안내 16"><aside class="notes">Penz 가입 안내 16장 (2차 발표 원본).</aside></section>
+<section class="slide full"><img src="시연자료/penz/가입_17.png" alt="Penz 가입 안내 17"><aside class="notes">Penz 가입 안내 17장 (2차 발표 원본).</aside></section>
+
+<!-- 7. 1단계: 소스 넣기 -->
+<section class="slide steps">
+  <div class="head">
+    <div class="kicker">1단계 · 오디오</div>
+    <h2 class="title">내 과목 파일을 소스로 넣는다</h2>
+  </div>
+  <div class="body">
+    <div class="flow">
+      <div class="st"><div class="n">1</div><div class="t">새 노트북</div><div class="d">제미나이 노트북 첫 화면</div>
+        <div class="art"><a class="link-btn" href="https://notebook.google.com/?icid=home" target="_blank" rel="noopener">제미나이 노트북 ↗</a></div></div>
+      <div class="arrow">→</div>
+      <div class="st"><div class="n">2</div><div class="t">소스 추가</div><div class="d">왼쪽 소스 칸의 + 소스 추가</div></div>
+      <div class="arrow">→</div>
+      <div class="st"><div class="n">3</div><div class="t">내 과목 파일</div><div class="d">AI연수 실습자료 지도서(과목) 파일 선택</div></div>
+    </div>
+  </div>
+  <aside class="notes">0:06 (1단계 전체 7분). 강사 화면으로 함께. 내 컴퓨터 파일이든 구글 드라이브 파일이든 내 파일을 고르면 된다.
+메뉴 이름은 오늘 밤 화면 그대로 고칠 것.</aside>
+</section>
+
+<!-- 10. 1단계: 교육과정 성취기준 -->
+<section class="slide point">
+  <div class="head">
+    <div class="kicker">1단계 · 소스 넣기</div>
+    <h2 class="title">성취기준은 AI에게 찾아 넣어 달라고 한다</h2>
+  </div>
+  <div class="body">
+    <div>
+      <div class="big key">성취기준</div>
+      <p class="medium">소스 추가 화면 <b>가운데 검색창</b>에 한 문장으로</p>
+      <p class="small">소스 칸의 빠른 검색 말고 가운데. 지도서에 성취기준이 있으면 건너뜁니다.</p>
+    </div>
+    <div class="search">
+      <div class="prompt sp has-copy">ncic.re.kr에서 2022 개정 교육과정 <b>[과목]</b>과 성취기준을 찾아서 소스로 추가해줘. 공식 자료만 필요해.<button class="copy-btn in" type="button" data-copy="search">복사</button></div>
+      <div class="search-row ok">ncic.re.kr 공식 자료만 찾아서</div>
+      <div class="search-row ok">소스 목록에 바로 추가</div>
+    </div>
+  </div>
+  <aside class="notes">소스 추가 화면에서 내 과목 파일을 넣을 때 같이 보여 준다(약 3분). 빠른 분은 따라 해도 된다.
+복사 버튼으로 붙여 넣고 [과목]만 바꾼다(예: 과학). 소스 칸 위쪽 빠른 검색에 넣으면 블로그가 섞이므로 꼭 가운데 검색창에. HWP 문서는 소스로 들어가지 않는다.</aside>
+</section>
+
+<!-- 8. 1단계: 프롬프트 1 -->
+<section class="slide point has-band">
+  <div class="head">
+    <div class="kicker">1단계</div>
+    <h2 class="title">AI 오디오 생성</h2>
+  </div>
+  <div class="body" style="grid-template-columns:1.55fr 1fr">
+    <div class="prompt has-copy"><b>[OO 지도서]</b> 소스에서 <b>[단원]</b> 내용만 다뤄줘. 다른 단원 내용은 넣지 마.
+<b>[학년]</b> 학생에게 들려줄 수업 자료로 만들어줘.
+핵심 개념 3가지를 생활 속 예시와 함께 설명하고, 학생이 자주 헷갈리는 점 하나를 꼭 짚어줘.
+교과서 및 지도서의 학습목표를 벗어나지 말고, 교사용 해설·정답·지도상의 유의점은 넣지 마.<button class="copy-btn in" type="button" data-copy="p1">복사</button></div>
+    <div>
+      <ol class="todo">
+        <li>복사 버튼으로 프롬프트를 복사한다</li>
+        <li>대괄호 안을 내 지도서 · 단원 · 학년으로 바꾼다</li>
+        <li>AI 오디오 오버뷰 맞춤 설정 칸에 붙여 넣고 생성한다</li>
+      </ol>
+    </div>
+  </div>
+  <div class="band">다음 차시는 <b>[단원]만 바꿔서</b> 같은 노트북에서</div>
+  <aside class="notes">복사 버튼으로 붙여 넣고 대괄호 세 곳(지도서·단원·학년)을 내 것으로 바꾼다. 마지막 줄은 지도서의 정답·지도상의 유의점이 섞이지 않게 넣은 것이라고 말로 설명.</aside>
+</section>
+
+<!-- 9. 1단계: 오디오 생성 -->
+<section class="slide steps has-band with-prompt">
+  <div class="head">
+    <div class="kicker">1단계 · 오디오</div>
+    <h2 class="title">AI 오디오 오버뷰를 눌러 생성까지</h2>
+  </div>
+  <div class="body">
+    <div class="flow">
+      <div class="st"><div class="n">1</div><div class="t">맞춤 설정</div><div class="d">스튜디오의 AI 오디오 오버뷰 옆 연필 ✎</div></div>
+      <div class="arrow">→</div>
+      <div class="st"><div class="n">2</div><div class="t">오디오 프롬프트</div><div class="d">입력 칸에 붙여 넣기</div></div>
+      <div class="arrow">→</div>
+      <div class="st"><div class="n">3</div><div class="t">생성</div><div class="d">생성 버튼을 누르면 성공</div></div>
+    </div>
+    <div class="prompt sp has-copy"><b>[OO 지도서]</b> 소스에서 <b>[단원]</b> 내용만 다뤄줘. 다른 단원 내용은 넣지 마.
+<b>[학년]</b> 학생에게 들려줄 수업 자료로 만들어줘.
+핵심 개념 3가지를 생활 속 예시와 함께 설명하고, 학생이 자주 헷갈리는 점 하나를 꼭 짚어줘.
+교과서 및 지도서의 학습목표를 벗어나지 말고, 교사용 해설·정답·지도상의 유의점은 넣지 마.<button class="copy-btn in" type="button" data-copy="p1">복사</button></div>
+  </div>
+  <div class="band">생성은 몇 분 걸립니다 <b>기다리는 동안 2단계로</b></div>
+  <aside class="notes">생성 버튼까지 누르면 1단계 성공. 오늘 밤 잰 생성 시간: ____분.
+늦는 분께는 시연자료/AI오디오_대화.m4a를 들려준다. 두 사람 대화(기본 형식)는 간단히보다 생성이 오래 걸린다: 오늘 밤 시간 재기.</aside>
+</section>
+
+<!-- 11. 2단계: 디자인 지시문 -->
+<section class="slide steps has-band with-prompt">
+  <div class="head">
+    <div class="kicker">2단계 · 디자인</div>
+    <h2 class="title">오디오를 기다리며 디자인 지시문을 뽑는다</h2>
+  </div>
+  <div class="body">
+    <div class="flow">
+      <div class="st"><div class="n">1</div><div class="t">캔바 템플릿</div><div class="d">Penz 아이디로 로그인해 PDF로 받기</div>
+        <div class="art"><a class="link-btn" href="https://www.canva.com/" target="_blank" rel="noopener">캔바 ↗</a></div></div>
+      <div class="arrow">→</div>
+      <div class="st"><div class="n">2</div><div class="t">제미나이에 첨부</div><div class="d">gemini.google.com 새 채팅</div>
+        <div class="art"><a class="link-btn" href="https://gemini.google.com/" target="_blank" rel="noopener">제미나이 ↗</a></div></div>
+      <div class="arrow">→</div>
+      <div class="st"><div class="n">3</div><div class="t">디자인 프롬프트</div><div class="d">붙여 넣고 보내기</div></div>
+      <div class="arrow">→</div>
+      <div class="st"><div class="n">4</div><div class="t">결과 복사</div><div class="d">Ctrl + C로 복사해 3단계에서 붙여 넣기</div></div>
+    </div>
+    <div class="prompt sp has-copy">이 ppt 템플릿을 다른 슬라이드에 적용하고자 해.
+색상코드, 폰트를 포함하여 AI에게 전달할 프롬프트를 만들어줘.
+폰트는 무료이고, 교육용으로 사용가능한 폰트여야 해.<button class="copy-btn in" type="button" data-copy="p2">복사</button></div>
+  </div>
+  <div class="band">막히면 만들어 둔 가이드를 그대로 <button class="copy-btn" type="button" data-copy="p2g">레드화이트 디자인 가이드 복사</button></div>
+  <aside class="notes">0:16 (7분). 색상 코드와 무료 글꼴 이름이 들어 있으면 성공.</aside>
+</section>
+
+<!-- 12. 시연: 오디오를 글로 -->
+<section class="slide point has-band">
+  <div class="head">
+    <div class="kicker">시연 · 오디오를 글로</div>
+    <h2 class="title">들은 오디오를 글로 바꿔 다시 소스로</h2>
+  </div>
+  <div class="body">
+    <div>
+      <div class="big key">오디오 → 글</div>
+      <p class="medium">슬라이드가 오디오와 같은 순서·같은 예시로 나온다</p>
+      <p class="small">오디오가 끝난 분만 해 보세요.</p>
+    </div>
+    <div class="stack"><div class="prompt sp has-copy"><b>[AI오디오]</b> 소스의 대화 전체 전문을 텍스트 스크립트로 만든 후, 소스 및 스튜디오 패널에 추가해줘. 이름은 'AI오디오_텍스트'로 해줘.
+요약하거나 내용을 생략하지 말고, 처음부터 끝까지 모든 대화를 스크립트로 작성해줘.
+분량이 길면 여러 부분으로 나누되, 앞부분에 이어서 빠짐없이 작성해줘.
+완성한 스크립트를 텍스트 파일로 받을 수 있는 다운로드 링크도 만들어줘.<button class="copy-btn in" type="button" data-copy="p3">복사</button></div></div>
+  </div>
+  <div class="band">건너뛰어도 <b>3단계는 그대로 됩니다</b></div>
+  <aside class="notes">0:23 (4분). 미리 만든 노트북에서 결과와 'AI오디오_텍스트' 소스를 보여 준다. 소스로 저장되지 않으면 직접 저장해야 할 수 있다.</aside>
+</section>
+
+<!-- 12-1. 시연: 내 지식을 소스로 -->
+<section class="slide point has-band">
+  <div class="head">
+    <div class="kicker">시연 · 내 지식을 소스로</div>
+    <h2 class="title">내가 아는 것을 적으면 AI가 넓혀 소스로 만든다</h2>
+  </div>
+  <div class="body">
+    <div>
+      <div class="big key">내 지식 → 소스</div>
+      <p class="medium">짧게 적은 내 설명을 AI가 구체적으로, 세밀하게 넓힌다</p>
+      <p class="small">수업 경험, 학생들이 자주 묻는 것, 교과서에 없는 내 설명.</p>
+    </div>
+    <div class="stack"><div class="prompt sp has-copy"><b>[내가 아는 내용 · 수업 경험 · 학생들이 자주 묻는 것을 적기]</b>
+======
+위의 텍스트 내용에 적절한 내용을 보완하여 소스로 만들어줘.<button class="copy-btn in" type="button" data-copy="p4">복사</button></div></div>
+  </div>
+  <div class="band">이 노트북만의 소스가 되어 <b>오디오·슬라이드에 내 설명이 들어간다</b></div>
+  <aside class="notes">채팅창에 내가 아는 내용을 몇 줄 적고, 그 아래 ====== 와 요청 줄을 붙인다. 결과를 소스로 저장하면 다음 오디오·슬라이드부터 내 설명이 반영된다. 미리 만든 예시를 보여 준다.</aside>
+</section>
+
+<!-- 13. 3단계: 슬라이드 -->
+<section class="slide steps has-band with-prompt">
+  <div class="head">
+    <div class="kicker">3단계 · 슬라이드</div>
+    <h2 class="title">슬라이드 자료에 슬라이드 프롬프트와 디자인을 함께</h2>
+  </div>
+  <div class="body">
+    <div class="flow">
+      <div class="st"><div class="n">1</div><div class="t">맞춤 설정</div><div class="d">스튜디오의 슬라이드 자료 옆 연필 ✎</div></div>
+      <div class="arrow">→</div>
+      <div class="st"><div class="n">2</div><div class="t">프롬프트</div><div class="d">[지도서]·[단원] 바꾸기</div></div>
+      <div class="arrow">→</div>
+      <div class="st"><div class="n">3</div><div class="t">디자인 지시문</div><div class="d">2단계 결과나 가이드를 맨 끝에</div>
+        <div class="art"><button class="copy-btn" type="button" data-copy="p2g">가이드 복사</button></div></div>
+      <div class="arrow">→</div>
+      <div class="st"><div class="n">4</div><div class="t">개요 검토 켜기</div><div class="d">맨 아래 토글을 켜고 생성</div></div>
+      <div class="arrow">→</div>
+      <div class="st"><div class="n">5</div><div class="t">개요 고치기</div><div class="d">'개요 준비됨' → 검토, 의견 칸에 글로 고치기</div></div>
+    </div>
+    <div class="prompt sp has-copy"><b>[OO 지도서]</b> 소스에서 <b>[단원]</b> 내용만 다뤄줘. 다른 단원 내용은 넣지 마.
+<b>[단원명]</b> 단원에 대한 프레젠테이션을 만들어줘. <b>[소스]</b>와 <b>[소스]</b>의 내용을 중심으로, 교과서 및 지도서의 학습목표를 충실히 달성할 수 있도록 구성해줘.
+학생에게 보여 줄 자료이니 교사용 해설·정답·지도상의 유의점은 넣지 마.
+디자인 스타일은 아래 디자인 가이드를 일관되게 적용해줘.<button class="copy-btn in" type="button" data-copy="p5">복사</button></div>
+  </div>
+  <div class="band">기다리는 동안 <b>확인 문제 하나</b></div>
+  <aside class="notes">0:27 (4분). 개요 검토를 켜면 몇 분 뒤 스튜디오에 '개요 준비됨 · 슬라이드 계획 확인'과 검토 버튼이 뜬다. 검토를 누르면 장별 제목·한 줄 설명 목록이 나오고, 맨 아래 '메모 미세 조정을 위한 의견 추가' 칸에 글로 고칠 점을 적는다. 여기서 순서·장 수·빼야 할 내용(정답·해설, 다른 단원)을 먼저 고치면 다시 만들 일이 준다. 오늘 밤 잰 개요 준비 시간: ____분, 생성 시간: ____분. 막히면 시연자료/슬라이드.pdf.</aside>
+</section>
+
+<!-- 개요 고치기 -->
+<section class="slide point has-band">
+  <div class="head">
+    <div class="kicker">3단계 · 슬라이드</div>
+    <h2 class="title">슬라이드 개요 고치기</h2>
+  </div>
+  <div class="body" style="grid-template-columns:1fr 1.25fr">
+    <div>
+      <ol class="todo">
+        <li>스튜디오의 '개요 준비됨'에서 검토를 누른다</li>
+        <li>장별 제목과 한 줄 설명을 훑는다</li>
+        <li>맨 아래 의견 칸에 고칠 점을 글로 적고 보낸다</li>
+      </ol>
+    </div>
+    <div class="prompt sp has-copy"><b>[N]</b>장은 빼 줘.
+<b>[N]</b>장과 <b>[N]</b>장은 한 장으로 합쳐 줘.
+<b>[N]</b>장의 사례는 <b>[학년]</b> 학생이 겪는 생활 속 예시로 바꿔 줘.
+교사용 해설·정답이 들어간 장은 빼 줘.<button class="copy-btn in" type="button" data-copy="outline">복사</button></div>
+  </div>
+  <div class="band">만들기 전에 고치면 <b>다시 만들 일이 준다</b></div>
+  <aside class="notes">의견 칸 이름: '메모 미세 조정을 위한 의견 추가'. 시연 예(통합과학1 측정과 어림, 14장 개요): 7장 타일 줄눈 오차 사례 빼기, 8·9장 '융합의 미학' 두 장을 하나로 합치기, 11장 수능·스마트폰 사례를 학생 생활 예시로 바꾸기. 순서·장 수·정답 섞임·다른 단원 내용을 여기서 먼저 본다. 보낸 뒤 만들기까지 걸린 시간: ____분.</aside>
+</section>
+
+<!-- 14. 확인 문제 -->
+<section class="slide quiz">
+  <div class="head">
+    <div class="kicker">확인 문제</div>
+    <h2 class="title">학생용 자료에서 빼 달라고 해야 할 것은?</h2>
+  </div>
+  <div class="body">
+    <p class="q">지도서를 소스로 넣었을 때, 프롬프트로 빼 달라고 할 것은?</p>
+    <button class="opt"><span class="mk">1</span>핵심 개념</button>
+    <button class="opt"><span class="mk">2</span>생활 속 예시</button>
+    <button class="opt" data-correct><span class="mk">3</span>지도상의 유의점·예시 답</button>
+    <button class="opt"><span class="mk">4</span>학습 목표</button>
+    <p class="why">지도서에는 교사용 해설과 정답이 함께 있어 오디오·슬라이드 프롬프트에 "넣지 마" 줄을 넣었다</p>
+  </div>
+  <aside class="notes">손가락으로 번호 들기 → 다수 답 클릭 → A로 정답. 슬라이드가 나오면 정답·유의점이 섞였는지 직접 보게 한다.</aside>
+</section>
+
+<!-- 16. 4단계: 캔바 -->
+<section class="slide steps has-band">
+  <div class="head">
+    <div class="kicker">4단계 · 캔바</div>
+    <h2 class="title">PDF를 통째로 올려 내 말로 고친다</h2>
+  </div>
+  <div class="body">
+    <div class="flow">
+      <div class="st"><div class="n">1</div><div class="t">PDF 받기</div><div class="d">3단계 슬라이드 자료를 PDF로 내려받기</div></div>
+      <div class="arrow">→</div>
+      <div class="st"><div class="n">2</div><div class="t">캔바에 올리기</div><div class="d">Penz 구글 계정으로 로그인해 PDF를 통째로 끌어다 놓기</div>
+        <div class="art"><a class="link-btn" href="https://www.canva.com/" target="_blank" rel="noopener">캔바 ↗</a></div></div>
+      <div class="arrow">→</div>
+      <div class="st"><div class="n">3</div><div class="t">매직 레이어</div><div class="d">고칠 장을 층으로 나누기</div></div>
+      <div class="arrow">→</div>
+      <div class="st"><div class="n">4</div><div class="t">내 말로</div><div class="d">제목을 바꾸고 강조색은 하나로 맞춰 다운로드</div></div>
+    </div>
+  </div>
+  <div class="band"><span>슬라이드가 아직이면 <a class="band-link" href="시연자료/슬라이드.pdf" target="_blank" rel="noopener">연습용 슬라이드 PDF</a>로 연습</span></div>
+  <aside class="notes">0:31 (3분 시연) 미리 올려 둔 슬라이드 PDF로 매직 레이어 수정 전후를 강사 화면에서 보여 준다. 매직 레이어가 펜즈 캔바에 없으면 "PDF 불러와 글자 고치기"로 바꾼다. 0:34 (12분). 가장 긴 직접 단계. 돌아다니며 ③에서 막힌 분을 먼저 돕는다.</aside>
+</section>
+
+<!-- 17. 시연: 숏츠 흐름 + 프롬프트 -->
+<section class="slide steps with-prompt shorts-tight">
+  <div class="head">
+    <div class="kicker">시연 · 60초 숏츠</div>
+    <h2 class="title">대본 → 짧은 영상</h2>
+  </div>
+  <div class="body">
+    <div class="flow">
+      <div class="st"><div class="n">1</div><div class="t">대본</div><div class="d">가운데 채팅에 대본 프롬프트 붙여 넣기</div></div>
+      <div class="arrow">→</div>
+      <div class="st"><div class="n">2</div><div class="t">대본 복사</div><div class="d">답에서 대본 글만 복사</div></div>
+      <div class="arrow">→</div>
+      <div class="st"><div class="n">3</div><div class="t">짧은 영상</div><div class="d">동영상 개요 "짧게"에 영상 프롬프트 붙이고 맨 아래에 대본 붙여 넣기</div></div>
+    </div>
+    <div class="shorts-prompts two">
+      <div><p class="res-h">1 대본</p><div class="prompt sp has-copy"><b>[과목]</b> <b>[단원]</b>을 마무리하는 60초 유튜브 쇼츠 대본을 써줘.
+말투는 듣는 사람에게 이야기를 들려주는 짧은 존댓말(~죠, ~습니다)로 해줘.
+1. 첫 3초는 곤란한 상황을 던져. (예: "○○하면 어떻게 될까요? 환장할 노릇이죠.")
+2. 이어서 "그런데 ○○는 발상을 뒤집습니다."처럼 한 문장으로 반전을 줘.
+3. 핵심 사실 3개를 말하고, 사실마다 왜 그런지 한 문장씩 덧붙여줘.
+4. 마지막은 "○○는 이렇게 탄생했습니다."처럼 오늘 내용을 한 문장으로 맺어줘. 질문으로 끝내지 마.
+한 사람이 읽는 내레이션만, 소리 내어 읽으면 60초가 되도록 공백 포함 350자 안팎으로.
+대본은 하나만 쓰고, 글자 수 설명이나 다른 버전은 붙이지 마.<button class="copy-btn in" type="button" data-copy="p6">복사</button></div></div>
+      <div><p class="res-h">3 짧은 영상</p><div class="prompt sp has-copy">아래 대본을 순서와 문장 그대로 읽는 1분 안팎의 세로 영상을 만들어줘.
+<b>[학년]</b> 학생이 보는 수업 마무리 학습용이야. 영상은 만든 뒤 고칠 수 없으니 아래를 모두 지켜줘.
+1. 가운데 자막은 화면 너비를 가득 채울 만큼 아주 크고 굵게, 한 번에 한 줄씩 바꿔줘. 핵심 낱말은 노란색으로.
+2. 문장마다 장면을 바꾸고, 사진과 그림이 천천히 확대되거나 움직이게 해줘. 같은 그림은 다시 쓰지 마.
+3. 첫 3초는 곤란한 상황을 크게 보여 주고, 반전 문장에서 화면을 확 바꿔줘.
+
+대본:
+<b>[가운데 채팅에서 받은 대본 붙여 넣기]</b><button class="copy-btn in" type="button" data-copy="p8">복사</button></div></div>
+    </div>
+  </div>
+  <aside class="notes">0:46 (9분). 대본은 노트북 가운데 채팅에서 뽑는다(제미나이로 갈 필요 없음). 대본의 말투 예시(환장할 노릇이죠, 발상을 뒤집습니다)를 짚는다. 주제는 노트북이 소스에서 고른다. 특정 사례를 넣고 싶으면 [단원] 뒤에 '○○ 사례로'를 덧붙인다.
+대본을 소스로 따로 넣지 않고 영상 프롬프트 안에 그대로 붙여 넣는다(대본은 글로 나오니 복사만 하면 된다). 맞춤 설정 칸 글자 수 제한에 걸리면 대본을 메모로 저장해 소스로 넣고 그 소스만 체크하는 방법으로 바꾼다. 영상은 30분 넘게 걸리기도 하니 눌러 두고 미리 만든 완성 숏츠를 보여 준다. 영상은 만든 뒤 고칠 수 없으니 자막 크기·장면 전환을 프롬프트에 모두 넣었다(신비한 건축사전 숏츠 형식 참고). 노트북이 지키는 정도는 실행마다 다를 수 있다.
+"제작 메모 검토"를 켜면 만들기 전에 구성을 고칠 수 있다. 대본을 붙인 영상 프롬프트가 맞춤 설정 칸에 다 들어가는지 오늘 밤 확인.</aside>
+</section>
+
+<!-- 18. 시연: 완성 숏츠 -->
+<section class="slide point">
+  <div class="head">
+    <div class="kicker">시연 · 60초 숏츠</div>
+    <h2 class="title">수업을 마무리하는 1분 영상</h2>
+  </div>
+  <div class="body">
+    <div style="grid-column:1/-1">
+      <div class="big key">60초</div>
+      <p class="medium">곤란한 상황 → 반전 → 핵심 3개 → 한 문장으로 맺기</p>
+      <p class="small">한국 계정은 영상·오디오에 워터마크가 붙습니다.</p>
+    </div>
+  </div>
+  <aside class="notes">강사 화면에서 완성 숏츠를 재생한다. 소리 확인. 워터마크: 요금제 도움말(한국·인도·베트남은 유료 요금제도 붙음).</aside>
+</section>
+
+<!-- 19. 교사가 확인할 세 가지 -->
+<section class="slide overview">
+  <div class="head">
+    <div class="kicker">정리 전에</div>
+    <h2 class="title">AI 결과물, 교사가 확인할 세 가지</h2>
+  </div>
+  <div class="body">
+    <div class="keys all" style="--n:3">
+      <div class="k"><div class="no">01</div><div class="word">정답</div><div class="hint">개념과 숫자가 맞는가</div></div>
+      <div class="k"><div class="no">02</div><div class="word">출처</div><div class="hint">교과서·공식 문서에서 왔는가</div></div>
+      <div class="k"><div class="no">03</div><div class="word">학생 정보</div><div class="hint">이름·사진·성적은 넣지 않는다</div></div>
+    </div>
+  </div>
+  <aside class="notes">0:55 (3분). 지도서의 예시 답이 섞였는지 다시 한번 보게 한다. 슬라이드는 '슬라이드 개요 검토'를 켜 두면 만들기 전에 개요에서 먼저 확인할 수 있다.</aside>
+</section>
+
+<!-- 20. 정리 -->
+<section class="slide recap has-band">
+  <div class="head">
+    <div class="kicker">오늘 정리</div>
+    <h2 class="title">한 시간 동안 만든 것</h2>
+  </div>
+  <div class="body">
+    <ol>
+      <li><span><b class="key">AI 오디오</b> 지도서 한 단원을 소스로<span class="small">이 노트북은 지우지 말고 두기</span></span></li>
+      <li><span><b class="key">슬라이드</b> 디자인 지시문으로 같은 모양<span class="small">제미나이로 뽑아 붙여 넣기</span></span></li>
+      <li><span><b class="key">캔바 수정본</b> 제목과 색을 내 말로<span class="small">매직 레이어로 한 장씩</span></span></li>
+    </ol>
+  </div>
+  <div class="band">다음 차시도 <b>같은 노트북에서 [단원]만 바꿔</b></div>
+  <aside class="notes">0:57 (1분). 바로 다음 장이 설문.</aside>
+</section>
+
+<!-- 21. 설문 -->
+<section class="slide point">
+  <div class="head">
+    <div class="kicker">마무리</div>
+    <h2 class="title">설문 네 개를 순서대로 해 주세요</h2>
+  </div>
+  <div class="body">
+    <div class="res-grid c2 survey" style="grid-column:1/-1"><a href="https://www.survey.co.kr/?ACCESS_KEY=f0ea4615740c4784ad32&amp;grpid=&amp;UID=" target="_blank" rel="noopener"><span class="no">1</span>사전 역량평가</a><a href="https://www.survey.co.kr/?ACCESS_KEY=cb785ef52f5844b0ae52&amp;grpid=&amp;UID=" target="_blank" rel="noopener"><span class="no">2</span>사후 역량평가</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSc5hwF5yIgNFdeP45QiSkG9G-iHMZrLISvAstQP2VXhzWnUdw/viewform" target="_blank" rel="noopener"><span class="no">3</span>연수 만족도</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSfu5jstdjwdqAMJlP1ekBQHrNFVKQhKgIMk193hdWLqm93ZjQ/viewform" target="_blank" rel="noopener"><span class="no">4</span>맞춤형 연수 만족도</a></div>
+  </div>
+  <aside class="notes">끝나기 3분 전에 띄운다. 사전 역량평가부터 순서대로. 담당 선생님과 설문 주소가 맞는지 확인.</aside>
+</section>
+
+<!-- ═════════ 끝 ═════════ -->
+
+
+</main>
+<div class="spot" aria-hidden="true"></div>
+<div class="timer" aria-live="off"></div>
+<div class="notes-panel" aria-live="polite"></div>
+<script>
+/* 모든 장 위쪽 작은 줄(단원 · 차시 · 과목 · 쪽). 여기 한 곳만 고친다. 표지에는 안 넣는다. */
+const META = ['2026년 찾아가는 A+++ 디지털 교육 역량 강화 직무연수', '제미나이 노트북 · 제미나이 · 캔바'];
+/* 안내 페이지 짧은 주소. 확정되면 여기만 적는다(2번 장에 보인다). QR은 시연자료/안내_QR.png */
+const GUIDE_URL = '숏.한국/ymm/ai';
+document.querySelectorAll('[data-guide-url]').forEach(e => e.textContent = GUIDE_URL || '안내 페이지 주소');
+
+/* '직접 해 보기' 장의 계산. data-explore 이름 = 아래 함수 이름. v = 막대 값, out(이름, 글) 로 화면을 바꾼다. */
+const EXPLORERS = {
+  water(v, out, art) {
+    const s = v <= 0 ? ['고체 · 얼음', '입자가 촘촘히 줄지어 제자리에서 떤다', 'solid']
+            : v < 100 ? ['액체 · 물', '입자가 서로 붙어 있지만 자리를 바꾸며 움직인다', 'liquid']
+            : ['기체 · 수증기', '입자가 멀리 흩어져 빠르게 날아다닌다', 'gas'];
+    if (v === 0) s[1] = '0℃ — 얼음과 물이 함께 있을 수 있다';
+    if (v === 100) s[1] = '100℃ — 물이 끓으며 수증기가 생긴다';
+    out('temp', v); out('state', s[0]); out('say', s[1]);
+    const pts = { solid: [[90,90],[150,90],[210,90],[90,150],[150,150],[210,150],[90,210],[150,210],[210,210]],
+                  liquid: [[80,120],[135,105],[195,125],[105,175],[165,170],[220,190],[140,225]],
+                  gas: [[40,40],[250,70],[150,140],[60,215],[240,220]] }[s[2]];
+    const jig = s[2] === 'solid' ? 2 : s[2] === 'liquid' ? 8 : 22;
+    art.innerHTML = pts.map(([x, y], i) =>
+      `<circle cx="${x + Math.sin(i * 7 + v / 9) * jig}" cy="${y + Math.cos(i * 5 + v / 11) * jig}" r="20"
+        fill="${s[2] === 'gas' ? 'var(--muted)' : s[2] === 'liquid' ? 'var(--key)' : 'var(--ink)'}"/>`).join('');
+  },
+};
+
+(() => {
+  const slides = [...document.querySelectorAll('.deck > .slide')];
+  const total = slides.length, deck = document.querySelector('.deck');
+  const panel = document.querySelector('.notes-panel'), spot = document.querySelector('.spot'), timerEl = document.querySelector('.timer');
+  slides.forEach((s, i) => {
+    if (s.classList.contains('cover') || s.classList.contains('full')) return;
+    const m = document.createElement('div'); m.className = 'meta';
+    m.innerHTML = META.map(t => `<span>${t}</span>`).join('') + `<span class="page">${i + 1} / ${total}</span>`;
+    s.prepend(m);
+  });
+  // 직접 해 보기 장 연결
+  slides.filter(s => s.dataset.explore).forEach(s => {
+    const f = EXPLORERS[s.dataset.explore], input = s.querySelector('.ex-input'), art = s.querySelector('.ex-art');
+    if (!f || !input) return;
+    const out = (k, t) => s.querySelectorAll(`[data-out="${k}"]`).forEach(e => e.textContent = t);
+    const run = () => f(+input.value, out, art);
+    input.addEventListener('input', run); run();
+  });
+  // 퀴즈
+  slides.forEach(s => s.querySelectorAll('.opt').forEach(o => o.addEventListener('click', () => {
+    o.classList.add(o.hasAttribute('data-correct') ? 'right' : 'wrong');
+    if (o.hasAttribute('data-correct')) s.classList.add('revealed');
+  })));
+  const reveal = s => { s.querySelectorAll('.opt[data-correct]').forEach(o => o.classList.add('right')); s.classList.add('revealed'); };
+
+  let cur = 0;
+  const fit = () => {
+    const k = Math.min(innerWidth / 1280, innerHeight / 720) * 0.96;
+    slides.forEach(s => s.style.transform = `translate(-50%,-50%) scale(${k})`);
+  };
+  const steps = s => [...s.querySelectorAll('.step')];
+  const show = (n, allSteps = false) => {
+    cur = Math.max(0, Math.min(total - 1, n));
+    slides.forEach((s, i) => s.classList.toggle('current', i === cur));
+    steps(slides[cur]).forEach(e => e.classList.toggle('shown', allSteps));
+    const notes = slides[cur].querySelector('aside.notes');
+    panel.textContent = notes ? notes.textContent.trim() : '(노트 없음)';
+    if (location.hash !== '#' + (cur + 1)) history.replaceState(null, '', '#' + (cur + 1));
+    unzoom();
+  };
+  const next = () => { const h = steps(slides[cur]).find(e => !e.classList.contains('shown')); h ? h.classList.add('shown') : show(cur + 1); };
+  const prev = () => { const v = steps(slides[cur]).filter(e => e.classList.contains('shown')); v.length ? v.at(-1).classList.remove('shown') : show(cur - 1, true); };
+
+  // 스포트라이트
+  let pinned = false;
+  addEventListener('mousemove', e => { if (pinned) return; spot.style.setProperty('--x', e.clientX + 'px'); spot.style.setProperty('--y', e.clientY + 'px'); });
+  spot.addEventListener('click', () => pinned = !pinned);
+  spot.addEventListener('wheel', e => { e.preventDefault(); const r = parseFloat(spot.style.getPropertyValue('--r')) || 150;
+    spot.style.setProperty('--r', Math.max(50, Math.min(500, r - e.deltaY * .3)) + 'px'); }, { passive: false });
+  // 확대
+  let zoomed = false;
+  const unzoom = () => { zoomed = false; deck.style.transform = ''; document.body.classList.remove('zoom-pick'); };
+  deck.addEventListener('click', e => {
+    if (document.body.classList.contains('zoom-pick')) { e.stopPropagation(); document.body.classList.remove('zoom-pick');
+      deck.style.transformOrigin = `${e.clientX}px ${e.clientY}px`; deck.style.transform = 'scale(2)'; zoomed = true; }
+  }, true);
+  // 타이머: 남은 5분 주황, 1분 빨강 깜빡임
+  let end = 0, tick = 0;
+  const fmt = ms => { const t = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+  const toggleTimer = () => {
+    if (end) { clearInterval(tick); end = 0; document.body.classList.remove('timing'); return; }
+    const min = parseFloat(prompt('수업(활동) 시간은 몇 분인가요?', document.body.dataset.minutes || '45'));
+    if (!min) return;
+    end = Date.now() + min * 60000; document.body.classList.add('timing');
+    const upd = () => { const left = end - Date.now();
+      timerEl.textContent = left > 0 ? fmt(left) : '시간 끝';
+      timerEl.classList.toggle('warn', left <= 300000 && left > 60000);
+      timerEl.classList.toggle('last', left <= 60000 && left > 0);
+      timerEl.classList.toggle('over', left <= 0); };
+    upd(); tick = setInterval(upd, 500);
+  };
+
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.target.matches?.('input, textarea')) return;
+    const k = e.key.toLowerCase();
+    if (['arrowright', 'arrowdown', 'pagedown', ' ', 'enter'].includes(k)) { e.preventDefault(); next(); }
+    else if (['arrowleft', 'arrowup', 'pageup', 'backspace'].includes(k)) { e.preventDefault(); prev(); }
+    else if (k === 'home') show(0);
+    else if (k === 'end') show(total - 1);
+    else if (k === 'n') document.body.classList.toggle('show-notes');
+    else if (k === 'g') document.body.classList.toggle('grid-view');
+    else if (k === 's') { document.body.classList.toggle('spotlight'); pinned = false; }
+    else if (k === 'z') { zoomed ? unzoom() : document.body.classList.toggle('zoom-pick'); }
+    else if (k === 't') toggleTimer();
+    else if (k === 'a') reveal(slides[cur]);
+    else if (k === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    else if (k === 'escape') { unzoom(); document.body.classList.remove('spotlight', 'grid-view', 'show-notes'); }
+  });
+  slides.forEach((s, i) => s.addEventListener('click', () => {
+    if (document.body.classList.contains('grid-view')) { document.body.classList.remove('grid-view'); show(i, true); }
+  }));
+  addEventListener('resize', fit);
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+<div id="prompt-bank" hidden><pre data-p="search">ncic.re.kr에서 2022 개정 교육과정 [과목]과 성취기준을 찾아서 소스로 추가해줘. 공식 자료만 필요해.</pre><pre data-p="p1">[OO 지도서] 소스에서 [단원] 내용만 다뤄줘. 다른 단원 내용은 넣지 마.
+[학년] 학생에게 들려줄 수업 자료로 만들어줘.
+핵심 개념 3가지를 생활 속 예시와 함께 설명하고, 학생이 자주 헷갈리는 점 하나를 꼭 짚어줘.
+교과서 및 지도서의 학습목표를 벗어나지 말고, 교사용 해설·정답·지도상의 유의점은 넣지 마.</pre><pre data-p="p2">이 ppt 템플릿을 다른 슬라이드에 적용하고자 해.
+색상코드, 폰트를 포함하여 AI에게 전달할 프롬프트를 만들어줘.
+폰트는 무료이고, 교육용으로 사용가능한 폰트여야 해.</pre><pre data-p="p2g"># 🎨 Red &amp; Bold Corporate PPT 디자인 프롬프트 가이드
+
+## 1. Design System Specification
+
+### 🎨 Color Palette (HEX)
+- **Primary Accent (Red):** `#D0001B` (핵심 지표, 수치, 카테고리 강조)
+- **Primary Text (Dark Black):** `#111111` (대형 타이틀, 주요 서술문)
+- **Secondary Text (Medium Gray):** `#666666` (보조 설명, 부제목, 라벨)
+- **Divider &amp; Box Fill (Light Gray):** `#F4F4F4` (카드 배경, 구분선)
+- **Base Background:** `#FFFFFF` (깔끔하고 명확한 흰색 바탕)
+
+### 🔤 Recommended Free Fonts (100% Free &amp; Educational Use)
+- **Title / Headline Font:** `Gmarket Sans` (Bold) 또는 `Pretendard` (ExtraBold)
+  - *특징:* 가독성이 뛰어나고 시선 집중도가 높은 고딕계열 폰트
+- **Body / Data Font:** `Pretendard` (Regular/Medium) 또는 `Noto Sans KR`
+  - *특징:* 화면 발표 시 명확한 가독성을 제공하는 표준 샌스세리프
+- **Numeric / English Font:** `Inter` 또는 `Montserrat`
+
+---
+
+## 2. AI Prompt (영문/한글 겸용)
+
+### 🔴 [프롬프트 - AI 슬라이드 / PPT 생성용]
+
+&gt; **[Design Concept &amp; Visual Style]**
+&gt; - **Overall Style:** High-contrast, clean, and bold corporate presentation design. Minimalist modern editorial layout with heavy focus on readable metrics and clear visual hierarchy.
+&gt; - **Background:** Pure Solid White (`#FFFFFF`). No complex multi-color gradient backgrounds.
+&gt; - **Color Scheme:** 
+&gt;   - Primary Highlight: Red (`#D0001B`) for numbers, key metrics, active status, and primary bar charts.
+&gt;   - Primary Text: Deep Dark Black (`#111111`) for bold titles and primary content.
+&gt;   - Subtext/Secondary: Neutral Gray (`#666666`) for labels and captions.
+&gt;   - Structure/Backgrounds: Light Warm Gray (`#F4F4F4`) for card boxes and subtle background dividers.
+&gt; - **Typography:** 
+&gt;   - Headline Font: Bold Sans-Serif (`Gmarket Sans` or `Pretendard Bold`), oversized, clean, high contrast.
+&gt;   - Body Font: Clean Sans-Serif (`Pretendard` or `Noto Sans KR`).
+&gt; - **Layout &amp; Composition Rules:**
+&gt;   - Use large numbers (Big Stat Callouts) for important KPIs.
+&gt;   - Keep bullet points extremely brief (Fragment / Headline style). Max 5-8 words per fragment.
+&gt;   - Maintain generous whitespace and structured column grids (2-column, 3-column, or table layouts).
+&gt;   - Top Header: Clear section index (e.g., "01 핵심 성과") using bold numbers and category labels.
+&gt;   - Footer: Include discreet subtitle/author info on the bottom-left and page numbers on the bottom-right.
+
+---
+
+### 🇰🇷 [프롬프트 - 한국어 간편 복사용]
+
+&gt; **디자인 스타일 요구사항:**
+&gt; - **컨셉:** 선명한 레드 포인트와 볼드한 텍스트 중심의 심플한 기업 성과 보고서 스타일
+&gt; - **배경:** 깔끔한 단색 흰색 (`#FFFFFF`)
+&gt; - **주요 컬러:**
+&gt;   - 메인 포인트: 강렬한 레드 (`#D0001B`) - 핵심 수치, 그래프, 주요 키워드 강조
+&gt;   - 메인 텍스트: 검은색 (`#111111`) - 헤드라인 및 주요 타이틀
+&gt;   - 보조 텍스트: 회색 (`#666666`) - 부제목, 설명글
+&gt;   - 카드/구분선: 연한 회색 (`#F4F4F4`)
+&gt; - **폰트:** Gmarket Sans (제목용) 및 Pretendard / Noto Sans KR (본문용)
+&gt; - **레이아웃 특징:**
+&gt;   1. 슬라이드 상단에 큰 숫자 연번과 강조 타이틀 배치 (예: '01 상반기 핵심 성과')
+&gt;   2. 문장은 장황하게 쓰지 않고 3~5단어 내외의 개조식 단어로 구성
+&gt;   3. 핵심 실적 지표는 대형 숫자(Big Stat Callout) 카드 형태로 배치
+&gt;   4. 하단에는 기업명/프로젝트명과 페이지 번호를 소형 텍스트로 배치</pre><pre data-p="p3">[AI오디오] 소스의 대화 전체 전문을 텍스트 스크립트로 만든 후, 소스 및 스튜디오 패널에 추가해줘. 이름은 'AI오디오_텍스트'로 해줘.
+요약하거나 내용을 생략하지 말고, 처음부터 끝까지 모든 대화를 스크립트로 작성해줘.
+분량이 길면 여러 부분으로 나누되, 앞부분에 이어서 빠짐없이 작성해줘.
+완성한 스크립트를 텍스트 파일로 받을 수 있는 다운로드 링크도 만들어줘.</pre><pre data-p="p4">[내가 아는 내용 · 수업 경험 · 학생들이 자주 묻는 것을 적기]
+======
+위의 텍스트 내용에 적절한 내용을 보완하여 소스로 만들어줘.</pre><pre data-p="p5">[OO 지도서] 소스에서 [단원] 내용만 다뤄줘. 다른 단원 내용은 넣지 마.
+[단원명] 단원에 대한 프레젠테이션을 만들어줘. [소스]와 [소스]의 내용을 중심으로, 교과서 및 지도서의 학습목표를 충실히 달성할 수 있도록 구성해줘.
+학생에게 보여 줄 자료이니 교사용 해설·정답·지도상의 유의점은 넣지 마.
+디자인 스타일은 아래 디자인 가이드를 일관되게 적용해줘.</pre><pre data-p="p6">[과목] [단원]을 마무리하는 60초 유튜브 쇼츠 대본을 써줘.
+말투는 듣는 사람에게 이야기를 들려주는 짧은 존댓말(~죠, ~습니다)로 해줘.
+1. 첫 3초는 곤란한 상황을 던져. (예: "○○하면 어떻게 될까요? 환장할 노릇이죠.")
+2. 이어서 "그런데 ○○는 발상을 뒤집습니다."처럼 한 문장으로 반전을 줘.
+3. 핵심 사실 3개를 말하고, 사실마다 왜 그런지 한 문장씩 덧붙여줘.
+4. 마지막은 "○○는 이렇게 탄생했습니다."처럼 오늘 내용을 한 문장으로 맺어줘. 질문으로 끝내지 마.
+한 사람이 읽는 내레이션만, 소리 내어 읽으면 60초가 되도록 공백 포함 350자 안팎으로.
+대본은 하나만 쓰고, 글자 수 설명이나 다른 버전은 붙이지 마.</pre><pre data-p="p7">'숏츠_대본' 소스의 내레이션을 순서와 문장을 최대한 그대로 살려 읽어줘. 덧붙이는 설명은 하지 마.</pre><pre data-p="p8">아래 대본을 순서와 문장 그대로 읽는 1분 안팎의 세로 영상을 만들어줘.
+[학년] 학생이 보는 수업 마무리 학습용이야. 영상은 만든 뒤 고칠 수 없으니 아래를 모두 지켜줘.
+1. 가운데 자막은 화면 너비를 가득 채울 만큼 아주 크고 굵게, 한 번에 한 줄씩 바꿔줘. 핵심 낱말은 노란색으로.
+2. 문장마다 장면을 바꾸고, 사진과 그림이 천천히 확대되거나 움직이게 해줘. 같은 그림은 다시 쓰지 마.
+3. 첫 3초는 곤란한 상황을 크게 보여 주고, 반전 문장에서 화면을 확 바꿔줘.
+
+대본:
+[가운데 채팅에서 받은 대본 붙여 넣기]</pre><pre data-p="outline">[N]장은 빼 줘.
+[N]장과 [N]장은 한 장으로 합쳐 줘.
+[N]장의 사례는 [학년] 학생이 겪는 생활 속 예시로 바꿔 줘.
+교사용 해설·정답이 들어간 장은 빼 줘.</pre></div><script>
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async e => {
+  e.stopPropagation();
+  const t = document.querySelector('#prompt-bank [data-p="' + b.dataset.copy + '"]').textContent;
+  try { await navigator.clipboard.writeText(t); }
+  catch (_) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }
+  const o = b.textContent; b.textContent = '복사됨'; b.classList.add('done');
+  setTimeout(() => { b.textContent = o; b.classList.remove('done'); }, 1500); b.blur();
+}));
+</script><div class="deck-nav" aria-label="장 넘기기"><button type="button" data-nav="prev" aria-label="이전">‹</button><button type="button" data-nav="next" aria-label="다음">›</button></div>
+<script>
+(() => {
+  const go = k => dispatchEvent(new KeyboardEvent('keydown', { key: k }));
+  document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation(); go(b.dataset.nav === 'next' ? 'ArrowRight' : 'ArrowLeft'); b.blur();
+  }));
+  let x0 = null, y0 = 0;
+  addEventListener('touchstart', e => { if (e.touches.length !== 1) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchend', e => {
+    if (x0 === null || document.body.classList.contains('grid-view')) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 'ArrowRight' : 'ArrowLeft');
+  }, { passive: true });
+})();
+</script></body>
+</html>
