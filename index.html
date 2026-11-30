@@ -336,7 +336,7 @@ body.grid-view .deck-nav { display: none; }
   <div class="head">
     <div class="kicker">2026년 찾아가는 A+++ 디지털 교육 역량 강화 직무연수</div>
     <h1 class="title">지도서 한 단원,<br>한 시간이면<br>어디까지 만들까?</h1>
-    <p class="sub">AI 오디오 → 슬라이드 → 캔바 수정본, 60초 숏츠</p>
+    <p class="sub">AI 오디오 → 슬라이드 → 캔바 수정 → 1분 쇼츠</p>
     <div class="rule"></div>
     <div class="who">강사 이도엽 (데레사여자고등학교)</div>
   </div>
@@ -386,13 +386,13 @@ T 키로 60분 타이머 시작.</aside>
   </div>
   <div class="body">
     <div class="keys all" style="--n:4">
-      <div class="k"><div class="no">1단계</div><div class="word">오디오</div><div class="hint">듣는 자료</div></div>
-      <div class="k"><div class="no">2단계</div><div class="word">디자인</div><div class="hint">색과 글꼴 뽑기</div></div>
-      <div class="k"><div class="no">3단계</div><div class="word">슬라이드</div><div class="hint">보는 자료</div></div>
-      <div class="k"><div class="no">4단계</div><div class="word">캔바</div><div class="hint">내 말로 고치기</div></div>
+      <div class="k"><div class="no">1단계</div><div class="word">AI 오디오</div><div class="hint">수업 구조 잡기</div></div>
+      <div class="k"><div class="no">2단계</div><div class="word">슬라이드</div><div class="hint">수업 자료 만들기</div></div>
+      <div class="k"><div class="no">3단계</div><div class="word">캔바</div><div class="hint">수업 자료 고치기</div></div>
+      <div class="k"><div class="no">4단계</div><div class="word">영상</div><div class="hint">1분 쇼츠 만들기</div></div>
     </div>
   </div>
-  <aside class="notes">단어만 읽는다. 오디오를 글로 바꾸기와 60초 숏츠는 뒤에서 시연으로 보여 준다. 프롬프트는 장마다 복사 버튼이 있다고 말한다.</aside>
+  <aside class="notes">단어만 읽는다. 오디오를 글로 바꾸기와 내 지식을 소스로는 중간에 시연으로, 4단계 영상은 강사가 만들어 보여 준다. 프롬프트는 장마다 복사 버튼이 있다고 말한다.</aside>
 </section>
 
 <!-- 4. 핵심: 한 번 넣고 계속 뽑는다 -->
@@ -513,7 +513,7 @@ T 키로 60분 타이머 시작.</aside>
 <!-- 11. 2단계: 디자인 지시문 -->
 <section class="slide steps has-band with-prompt">
   <div class="head">
-    <div class="kicker">2단계 · 디자인</div>
+    <div class="kicker">2단계 · 슬라이드</div>
     <h2 class="title">오디오를 기다리며 디자인 지시문을 뽑는다</h2>
   </div>
   <div class="body">
@@ -526,7 +526,7 @@ T 키로 60분 타이머 시작.</aside>
       <div class="arrow">→</div>
       <div class="st"><div class="n">3</div><div class="t">디자인 프롬프트</div><div class="d">붙여 넣고 보내기</div></div>
       <div class="arrow">→</div>
-      <div class="st"><div class="n">4</div><div class="t">결과 복사</div><div class="d">Ctrl + C로 복사해 3단계에서 붙여 넣기</div></div>
+      <div class="st"><div class="n">4</div><div class="t">결과 복사</div><div class="d">Ctrl + C로 복사해 슬라이드 프롬프트에 붙여 넣기</div></div>
     </div>
     <div class="prompt sp has-copy">이 ppt 템플릿을 다른 슬라이드에 적용하고자 해.
 색상코드, 폰트를 포함하여 AI에게 전달할 프롬프트를 만들어줘.
@@ -553,7 +553,7 @@ T 키로 60분 타이머 시작.</aside>
 분량이 길면 여러 부분으로 나누되, 앞부분에 이어서 빠짐없이 작성해줘.
 완성한 스크립트를 텍스트 파일로 받을 수 있는 다운로드 링크도 만들어줘.<button class="copy-btn in" type="button" data-copy="p3">복사</button></div></div>
   </div>
-  <div class="band">건너뛰어도 <b>3단계는 그대로 됩니다</b></div>
+  <div class="band"><span>건너뛰어도 <b>슬라이드는 그대로 만들 수 있습니다</b></span></div>
   <aside class="notes">0:23 (4분). 미리 만든 노트북에서 결과와 'AI오디오_텍스트' 소스를 보여 준다. 소스로 저장되지 않으면 직접 저장해야 할 수 있다.</aside>
 </section>
 
@@ -580,7 +580,7 @@ T 키로 60분 타이머 시작.</aside>
 <!-- 13. 3단계: 슬라이드 -->
 <section class="slide steps has-band with-prompt">
   <div class="head">
-    <div class="kicker">3단계 · 슬라이드</div>
+    <div class="kicker">2단계 · 슬라이드</div>
     <h2 class="title">슬라이드 자료에 슬라이드 프롬프트와 디자인을 함께</h2>
   </div>
   <div class="body">
@@ -589,7 +589,7 @@ T 키로 60분 타이머 시작.</aside>
       <div class="arrow">→</div>
       <div class="st"><div class="n">2</div><div class="t">프롬프트</div><div class="d">[지도서]·[단원] 바꾸기</div></div>
       <div class="arrow">→</div>
-      <div class="st"><div class="n">3</div><div class="t">디자인 지시문</div><div class="d">2단계 결과나 가이드를 맨 끝에</div>
+      <div class="st"><div class="n">3</div><div class="t">디자인 지시문</div><div class="d">앞에서 뽑은 결과나 가이드를 맨 끝에</div>
         <div class="art"><button class="copy-btn" type="button" data-copy="p2g">가이드 복사</button></div></div>
       <div class="arrow">→</div>
       <div class="st"><div class="n">4</div><div class="t">개요 검토 켜기</div><div class="d">맨 아래 토글을 켜고 생성</div></div>
@@ -608,7 +608,7 @@ T 키로 60분 타이머 시작.</aside>
 <!-- 개요 고치기 -->
 <section class="slide point has-band">
   <div class="head">
-    <div class="kicker">3단계 · 슬라이드</div>
+    <div class="kicker">2단계 · 슬라이드</div>
     <h2 class="title">슬라이드 개요 고치기</h2>
   </div>
   <div class="body" style="grid-template-columns:1fr 1.25fr">
@@ -648,12 +648,12 @@ T 키로 60분 타이머 시작.</aside>
 <!-- 16. 4단계: 캔바 -->
 <section class="slide steps has-band">
   <div class="head">
-    <div class="kicker">4단계 · 캔바</div>
+    <div class="kicker">3단계 · 캔바</div>
     <h2 class="title">PDF를 통째로 올려 내 말로 고친다</h2>
   </div>
   <div class="body">
     <div class="flow">
-      <div class="st"><div class="n">1</div><div class="t">PDF 받기</div><div class="d">3단계 슬라이드 자료를 PDF로 내려받기</div></div>
+      <div class="st"><div class="n">1</div><div class="t">PDF 받기</div><div class="d">2단계 슬라이드 자료를 PDF로 내려받기</div></div>
       <div class="arrow">→</div>
       <div class="st"><div class="n">2</div><div class="t">캔바에 올리기</div><div class="d">Penz 구글 계정으로 로그인해 PDF를 통째로 끌어다 놓기</div>
         <div class="art"><a class="link-btn" href="https://www.canva.com/" target="_blank" rel="noopener">캔바 ↗</a></div></div>
@@ -670,7 +670,7 @@ T 키로 60분 타이머 시작.</aside>
 <!-- 17. 시연: 숏츠 흐름 + 프롬프트 -->
 <section class="slide steps with-prompt shorts-tight">
   <div class="head">
-    <div class="kicker">시연 · 60초 숏츠</div>
+    <div class="kicker">4단계 · 영상</div>
     <h2 class="title">대본 → 짧은 영상</h2>
   </div>
   <div class="body">
@@ -708,7 +708,7 @@ T 키로 60분 타이머 시작.</aside>
 <!-- 18. 시연: 완성 숏츠 -->
 <section class="slide point">
   <div class="head">
-    <div class="kicker">시연 · 60초 숏츠</div>
+    <div class="kicker">4단계 · 영상</div>
     <h2 class="title">수업을 마무리하는 1분 영상</h2>
   </div>
   <div class="body">
