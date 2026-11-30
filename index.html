@@ -210,6 +210,14 @@ aside.notes { display: none; }
 .qr-box img { grid-area: 1 / 1; width: 260px; height: 260px; align-self: center; }
 .qr-url { font-size: 18pt; font-weight: 700; color: var(--key); text-decoration: none; white-space: nowrap; }
 a.qr-url:hover { text-decoration: underline; }
+.overview .body { display: flex; align-items: center; }
+.overview .keys { height: auto; width: 100%; }
+.overview .keys .k .word { margin: 40px 0 12px; }
+.slide .res-grid.c4 a { font-size: 19pt; padding: 26px 22px; border-radius: 14px; text-align: center; }
+.slide .res-grid.c4 { gap: 14px; }
+.beats { display: grid; gap: 14px; justify-self: stretch; }
+.beats div { display: flex; align-items: center; gap: 16px; padding: 16px 22px; border-radius: 16px; background: var(--key-soft); font-size: 20pt; font-weight: 700; }
+.beats b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--key); color: #fff; font-size: 14pt; flex: none; }
 .go-links { display: grid; gap: 14px; margin-bottom: 22px; }
 .go-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 a.go-link { display: flex; align-items: center; justify-content: center; min-height: 64px; padding: 10px 14px; border: 2px solid #cfd4dc; border-radius: 14px; font-size: 20pt; font-weight: 600; color: inherit; text-decoration: none; text-align: center; transition: background .15s, border-color .15s; }
@@ -725,10 +733,16 @@ T 키로 60분 타이머 시작.</aside>
     <h2 class="title">수업을 마무리하는 1분 영상</h2>
   </div>
   <div class="body">
-    <div style="grid-column:1/-1">
+    <div>
       <div class="big key">60초</div>
-      <p class="medium">곤란한 상황 → 반전 → 핵심 3개 → 한 문장으로 맺기</p>
+      <p class="medium">학생이 끝까지 보는 순서로</p>
       <p class="small">한국 계정은 영상·오디오에 워터마크가 붙습니다.</p>
+    </div>
+    <div class="beats">
+      <div><b>1</b>곤란한 상황</div>
+      <div><b>2</b>반전</div>
+      <div><b>3</b>핵심 세 가지</div>
+      <div><b>4</b>한 문장으로 맺기</div>
     </div>
   </div>
   <aside class="notes">강사 화면에서 완성 숏츠를 재생한다. 소리 확인. 워터마크: 요금제 도움말(한국·인도·베트남은 유료 요금제도 붙음).</aside>
