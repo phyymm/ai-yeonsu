@@ -218,11 +218,14 @@ a.qr-url:hover { text-decoration: underline; }
 .beats { display: grid; gap: 14px; justify-self: stretch; }
 .beats div { display: flex; align-items: center; gap: 16px; padding: 16px 22px; border-radius: 16px; background: var(--key-soft); font-size: 20pt; font-weight: 700; }
 .beats b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--key); color: #fff; font-size: 14pt; flex: none; }
-.go-links { display: grid; gap: 14px; margin-bottom: 22px; }
+.go-links { display: grid; gap: 16px; margin-bottom: 22px; }
 .go-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-a.go-link { display: flex; align-items: center; justify-content: center; min-height: 64px; padding: 10px 14px; border: 2px solid #cfd4dc; border-radius: 14px; font-size: 20pt; font-weight: 600; color: inherit; text-decoration: none; text-align: center; transition: background .15s, border-color .15s; }
-a.go-link.go-main { min-height: 76px; font-size: 24pt; }
-.go-row a.go-link { font-size: 17pt; white-space: nowrap; padding: 10px 8px; }
+a.go-link { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; padding: 18px 24px; border: 2px solid #cfd4dc; border-radius: 16px; color: var(--ink); text-decoration: none; transition: background .15s, border-color .15s; min-width: 0; }
+.go-name { font-size: 20pt; font-weight: 700; }
+.go-url { font-size: 16pt; color: var(--key); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+a.go-link.go-main { padding: 22px 28px; }
+a.go-link.go-main .go-name { font-size: 24pt; }
+a.go-link.go-main .go-url { font-size: 22pt; }
 a.go-link:hover { border-color: var(--key); background: var(--key-soft); }
 .skip { border-collapse: collapse; font-size: 19pt; justify-self: stretch; }
 .skip th { text-align: left; color: var(--key); font-weight: 700; padding: 16px 24px 16px 0; white-space: nowrap; border-bottom: 1px solid var(--line); }
@@ -348,24 +351,19 @@ T 키로 60분 타이머 시작.</aside>
     <h2 class="title">이 자료를 내 컴퓨터에서 열어 주세요</h2>
   </div>
   <div class="body">
-    <div>
+    <div style="grid-column:1/-1">
       <div class="go-links">
-        <a class="go-link go-main" href="https://숏.한국/ymm/ai" target="_blank" rel="noopener">강의 슬라이드 자료</a>
+        <a class="go-link go-main" href="https://숏.한국/ymm/ai" target="_blank" rel="noopener"><span class="go-name">강의 슬라이드 자료</span><span class="go-url">https://숏.한국/ymm/ai</span></a>
         <div class="go-row">
-          <a class="go-link" href="https://notebooklm.google.com/" target="_blank" rel="noopener">제미나이 노트북</a>
-          <a class="go-link" href="https://gemini.google.com/" target="_blank" rel="noopener">제미나이</a>
-          <a class="go-link" href="https://www.canva.com/" target="_blank" rel="noopener">캔바</a>
+          <a class="go-link" href="https://notebooklm.google.com/" target="_blank" rel="noopener"><span class="go-name">제미나이 노트북</span><span class="go-url">notebooklm.google.com</span></a>
+          <a class="go-link" href="https://gemini.google.com/" target="_blank" rel="noopener"><span class="go-name">제미나이</span><span class="go-url">gemini.google.com</span></a>
+          <a class="go-link" href="https://www.canva.com/" target="_blank" rel="noopener"><span class="go-name">캔바</span><span class="go-url">canva.com</span></a>
         </div>
       </div>
       <p class="small">프롬프트는 장마다 있는 복사 버튼으로, 실습 파일은 다음 장에서.</p>
     </div>
-    <div class="qr-box">
-      <img src="시연자료/안내_QR.png" alt="이 자료 QR" onerror="this.remove()">
-      <a class="qr-url" href="https://숏.한국/ymm/ai" target="_blank" rel="noopener" data-guide-url></a>
-    </div>
   </div>
-  <aside class="notes">QR과 짧은 주소는 확정 뒤 넣는다: 시연자료/안내_QR.png 파일, 아래 script의 GUIDE_URL.
-옆 사람 화면으로 같이 봐도 된다. 주소창에 칠 때는 https://까지 넣어야 구글 검색으로 빠지지 않는다. 슬라이드 자료를 먼저 열고, 아래 세 곳을 각각 새 탭으로 연다.</aside>
+  <aside class="notes">옆 사람 화면으로 같이 봐도 된다. 주소창에 칠 때는 https://까지 넣어야 구글 검색으로 빠지지 않는다. 슬라이드 자료를 먼저 열고, 아래 세 곳을 각각 새 탭으로 연다.</aside>
 </section>
 
 <!-- 2-1. 과목별 실습 파일 -->
