@@ -210,6 +210,10 @@ aside.notes { display: none; }
 .qr-box img { grid-area: 1 / 1; width: 260px; height: 260px; align-self: center; }
 .qr-url { font-size: 18pt; font-weight: 700; color: var(--key); text-decoration: none; white-space: nowrap; }
 a.qr-url:hover { text-decoration: underline; }
+.slide.recap .body { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center; }
+.next-box { padding: 32px 34px; border-radius: 20px; background: var(--key-soft); font-size: 24pt; font-weight: 600; line-height: 1.5; }
+.next-box b { color: var(--key); }
+.next-k { display: block; font-size: 15pt; font-weight: 800; color: var(--key); margin-bottom: 10px; }
 .slide.quiz .body { align-content: center; }
 .slide.full .img-note { position: absolute; z-index: 2; font-size: 22px; line-height: 1.3; color: #333; white-space: nowrap; }
 .slide.full .img-note b { color: #EF4444; font-weight: 800; }
@@ -727,7 +731,7 @@ T 키로 60분 타이머 시작.</aside>
 </section>
 
 <!-- 20. 정리 -->
-<section class="slide recap has-band">
+<section class="slide recap">
   <div class="head">
     <div class="kicker">오늘 정리</div>
     <h2 class="title">한 시간 동안 만든 것</h2>
@@ -737,9 +741,10 @@ T 키로 60분 타이머 시작.</aside>
       <li><span><b class="key">AI 오디오</b> 지도서 한 단원을 소스로<span class="small">이 노트북은 지우지 말고 두기</span></span></li>
       <li><span><b class="key">슬라이드</b> 디자인 지시문으로 같은 모양<span class="small">제미나이로 뽑아 붙여 넣기</span></span></li>
       <li><span><b class="key">캔바 수정본</b> 제목과 색을 내 말로<span class="small">매직 레이어로 한 장씩</span></span></li>
+      <li><span><b class="key">60초 숏츠</b> 대본을 그대로 읽는 영상<span class="small">만든 뒤엔 못 고치니 요구는 프롬프트에</span></span></li>
     </ol>
+    <div class="next-box"><span class="next-k">다음 차시</span>같은 노트북에서 <b>[단원]</b>만<br>바꾸면 오늘처럼<br>그대로 만들 수 있습니다.</div>
   </div>
-  <div class="band">다음 차시도 <b>같은 노트북에서 [단원]만 바꿔</b></div>
   <aside class="notes">0:57 (1분). 바로 다음 장이 설문.</aside>
 </section>
 
