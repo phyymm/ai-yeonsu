@@ -210,6 +210,47 @@ aside.notes { display: none; }
 .qr-box img { grid-area: 1 / 1; width: 260px; height: 260px; align-self: center; }
 .qr-url { font-size: 18pt; font-weight: 700; color: var(--key); text-decoration: none; white-space: nowrap; }
 a.qr-url:hover { text-decoration: underline; }
+/* penZ 가입 안내 장(6~19) */
+.pz .body { display: flex; flex-direction: column; gap: 24px; }
+.pz .cards { grid-template-columns: 1fr 1fr; height: auto; flex: 1; min-height: 0; }
+.pz .card { padding: 30px 34px; background: #F7F8FA; border-color: #F7F8FA; }
+.pz .card .d { font-size: 20pt; color: #3F4652; margin-top: 16px; line-height: 1.5; }
+.pz-call { background: var(--key-soft); color: var(--key); border-radius: 16px; padding: 18px 28px; font-size: 20pt; font-weight: 700; text-align: center; line-height: 1.4; }
+.pz-call.left { text-align: left; font-size: 18pt; padding: 16px 24px; }
+.pz-lead { font-size: 22pt; }
+.pz-src { position: absolute; left: var(--pad); bottom: 24px; font-size: 11pt; color: var(--muted); z-index: 3; }
+.pz .flow { height: auto; flex: 1; }
+.pz .flow .st { padding: 28px 30px; }
+.pz .flow .st .n { font-size: 36pt; font-weight: 800; line-height: 1; }
+.pz .flow .st .t { font-size: 24pt; margin: 18px 0 10px; }
+.pz .flow .st .d { font-size: 19pt; }
+.pz-prep { font-size: 20pt; font-weight: 700; } .pz-prep b { margin-right: 18px; }
+.pz-hint { font-size: 16pt; color: var(--muted); line-height: 1.5; }
+.pz-2 { display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; align-items: center; flex: 1; min-height: 0; }
+.pz-2.pz-wide { grid-template-columns: 1.6fr 1fr; }
+.pz-2.pz-tall { grid-template-columns: 1.35fr 1fr; }
+.pz-text { display: grid; gap: 26px; align-content: center; }
+.pz-shot { display: grid; place-items: center; min-width: 0; }
+.pz-shot img { max-width: 100%; max-height: var(--h, 400px); border-radius: 4px; }
+.pz-tall .pz-shot img { --h: 430px; }
+.pz-ol { list-style: none; counter-reset: r; display: grid; gap: 30px; }
+.pz-ol li { counter-increment: r; display: grid; grid-template-columns: 62px 1fr; align-items: baseline; font-size: 22pt; line-height: 1.4; }
+.pz-ol li::before { content: counter(r, decimal-leading-zero); font-size: 20pt; font-weight: 800; color: var(--key); }
+a.pz-url { font-size: 24pt; font-weight: 700; color: var(--key); text-decoration: underline; text-underline-offset: 6px; justify-self: start; }
+a.pz-url:hover { opacity: .75; }
+.pz-sub { font-size: 24pt; font-weight: 800; }
+.pz-say { font-size: 22pt; line-height: 1.45; } .pz-say.b { font-weight: 700; }
+.pz-pair { display: grid; grid-template-columns: 1.9fr 1fr; gap: 40px; flex: 1; min-height: 0; }
+.pz-pair > div { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+.pz-pair .pz-shot { flex: 1; } .pz-pair .pz-shot img { --h: 230px; }
+.pz-cap { font-size: 20pt; font-weight: 700; }
+.pz-chip { background: var(--key-soft); color: var(--key); border-radius: 16px; padding: 18px 26px; font-size: 21pt; font-weight: 700; }
+.pz-idbox { display: flex; align-items: baseline; gap: 28px; background: var(--key-soft); border-radius: 18px; padding: 18px 32px; }
+.pz-idk { font-size: 17pt; color: var(--muted); font-weight: 600; }
+.pz-id { font-size: 40pt; font-weight: 800; color: var(--key); letter-spacing: -.01em; }
+.pz-idbox + .pz-2 .pz-shot img { --h: 240px; }
+.pz-recap ol { gap: 36px; } .pz-recap ol li { font-size: 22pt; }
+.pz-pair .pz-shot img { --h: 260px; }
 .slide.recap .body { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center; }
 .next-box { padding: 32px 34px; border-radius: 20px; background: var(--key-soft); font-size: 24pt; font-weight: 600; line-height: 1.5; }
 .next-box b { color: var(--key); }
@@ -432,21 +473,192 @@ T 키로 60분 타이머 시작.</aside>
 (강사 메모: 파일을 통째로 넣는 방식은 강사 쪽 준비 변화라 따로 말하지 않는다. 소스 하나 한도 50만 단어·200MB.)</aside>
 </section>
 
-<!-- 6. Penz 가입 안내: 2차 발표(레드화이트) 4~17장을 그대로 그림으로 -->
-<section class="slide full"><img src="시연자료/penz/가입_04.png" alt="Penz 가입 안내 4"><div class="img-cover" style="left:200px;top:381px;width:270px;height:30px"></div><div class="img-note" style="left:208px;top:380px">Gemini 4 Hydrogen<br><b>Gemini 4 Neon</b></div><div class="link-bar"><a class="link-btn" href="https://edupass.neisplus.kr/nxuiPtl/index.html" target="_blank" rel="noopener">교육디지털원패스 ↗</a><a class="link-btn" href="https://www.penz.kr/" target="_blank" rel="noopener">Penz ↗</a></div><aside class="notes">0:03 가입 권유(3분). 미리 가입하신 분이 많으면 4·5장만 보고 넘어간다. 나머지는 G(전체 보기)로 건너뛸 수 있다.</aside></section>
-<section class="slide full"><img src="시연자료/penz/가입_05.png" alt="Penz 가입 안내 5"><aside class="notes">Penz 가입 안내 5장 (2차 발표 원본).</aside></section>
-<section class="slide full"><img src="시연자료/penz/가입_06.png" alt="Penz 가입 안내 6"><aside class="notes">Penz 가입 안내 6장 (2차 발표 원본).</aside></section>
-<section class="slide full"><img src="시연자료/penz/가입_07.png" alt="Penz 가입 안내 7"><aside class="notes">Penz 가입 안내 7장 (2차 발표 원본).</aside></section>
-<section class="slide full"><img src="시연자료/penz/가입_08.png" alt="Penz 가입 안내 8"><aside class="notes">Penz 가입 안내 8장 (2차 발표 원본).</aside></section>
-<section class="slide full"><img src="시연자료/penz/가입_09.png" alt="Penz 가입 안내 9"><aside class="notes">Penz 가입 안내 9장 (2차 발표 원본).</aside></section>
-<section class="slide full"><img src="시연자료/penz/가입_10.png" alt="Penz 가입 안내 10"><aside class="notes">Penz 가입 안내 10장 (2차 발표 원본).</aside></section>
-<section class="slide full"><img src="시연자료/penz/가입_11.png" alt="Penz 가입 안내 11"><aside class="notes">Penz 가입 안내 11장 (2차 발표 원본).</aside></section>
-<section class="slide full"><img src="시연자료/penz/가입_12.png" alt="Penz 가입 안내 12"><aside class="notes">Penz 가입 안내 12장 (2차 발표 원본).</aside></section>
-<section class="slide full"><img src="시연자료/penz/가입_13.png" alt="Penz 가입 안내 13"><aside class="notes">Penz 가입 안내 13장 (2차 발표 원본).</aside></section>
-<section class="slide full"><img src="시연자료/penz/가입_14.png" alt="Penz 가입 안내 14"><aside class="notes">Penz 가입 안내 14장 (2차 발표 원본).</aside></section>
-<section class="slide full"><img src="시연자료/penz/가입_15.png" alt="Penz 가입 안내 15"><aside class="notes">Penz 가입 안내 15장 (2차 발표 원본).</aside></section>
-<section class="slide full"><img src="시연자료/penz/가입_16.png" alt="Penz 가입 안내 16"><aside class="notes">Penz 가입 안내 16장 (2차 발표 원본).</aside></section>
-<section class="slide full"><img src="시연자료/penz/가입_17.png" alt="Penz 가입 안내 17"><aside class="notes">Penz 가입 안내 17장 (2차 발표 원본).</aside></section>
+<!-- 6. Penz 가입 안내: 2차 발표 4~17장을 HTML로 다시 만듦 (화면 캡처는 시연자료/penz_html/) -->
+<section class="slide pz">
+  <div class="head"><div class="kicker">계정 준비</div><h2 class="title">penZ에 가입하는 이유</h2></div>
+  <div class="body">
+    <div class="cards">
+      <div class="card"><div class="t key">구글 Plus 계정</div><div class="d">Google Workspace<br>Gemini 4 Hydrogen<br><b class="key">Gemini 4 Neon</b></div></div>
+      <div class="card"><div class="t key">캔바 교육용 계정</div><div class="d">Canva for Education</div></div>
+    </div>
+    <div class="pz-call">Google 클라우드에 가입하면 Canva 계정도 함께 생성됩니다.</div>
+  </div>
+  <div class="pz-src">이번 실습의 도착점은 penZ 클라우드 가입 완료입니다.</div>
+  <div class="link-bar"><a class="link-btn" href="https://edupass.neisplus.kr/nxuiPtl/index.html" target="_blank" rel="noopener">교육디지털원패스 ↗</a><a class="link-btn" href="https://www.penz.kr/" target="_blank" rel="noopener">Penz ↗</a></div>
+  <aside class="notes">0:03 가입 권유(3분). 미리 가입하신 분이 많으면 4·5장만 보고 넘어간다. 나머지는 G(전체 보기)로 건너뛸 수 있다.</aside>
+</section>
+<section class="slide pz">
+  <div class="head"><div class="kicker">실습 안내</div><h2 class="title">오늘의 가입 순서</h2></div>
+  <div class="body">
+    <div class="flow">
+      <div class="st"><div class="n">01</div><div class="t">교육디지털원패스</div><div class="d">교직원 본인 인증<br>가입 완료</div></div>
+      <div class="arrow">→</div>
+      <div class="st"><div class="n">02</div><div class="t">penZ 회원가입</div><div class="d">원패스 회원정보<br>불러오기</div></div>
+      <div class="arrow">→</div>
+      <div class="st"><div class="n">03</div><div class="t">Google 클라우드</div><div class="d">@penz.kr<br>계정 만들기</div></div>
+    </div>
+    <div class="pz-prep"><b class="key">준비물</b>나이스 ID · 교직원 인증서와 암호 · 확인 가능한 이메일</div>
+    <div class="pz-hint">인증서를 사용할 수 있는 PC에서 시작합니다. 이미 가입했다면 해당 단계를 건너뜁니다.</div>
+  </div>
+  <aside class="notes">Penz 가입 안내 5장 (2차 발표 원본).</aside>
+</section>
+<section class="slide pz">
+  <div class="head"><div class="kicker">01 교육디지털원패스</div><h2 class="title">교육디지털원패스 교직원 가입</h2></div>
+  <div class="body">
+    <div class="pz-2">
+      <div class="pz-text">
+        <a class="pz-url" href="https://edupass.neisplus.kr/nxuiPtl/index.html" target="_blank" rel="noopener">http://edupass.neisplus.kr</a>
+        <ol class="pz-ol"><li>공식 사이트에 접속합니다.</li><li>메인 화면에서<br>[교직원회원가입]을<br>선택합니다.</li></ol>
+      </div>
+      <div class="pz-shot"><img class="framed" src="시연자료/penz_html/06.png" alt="교육디지털원패스 첫 화면"></div>
+    </div>
+  </div>
+  <div class="pz-src">화면: 교육디지털원패스 공식 사이트</div>
+  <aside class="notes">Penz 가입 안내 6장 (2차 발표 원본).</aside>
+</section>
+<section class="slide pz">
+  <div class="head"><div class="kicker">01 교육디지털원패스</div><h2 class="title">나이스 ID와 인증서로 본인 확인</h2></div>
+  <div class="body">
+    <div class="pz-2">
+      <ol class="pz-ol"><li>본인의 나이스 ID를<br>입력합니다.</li><li>[교직원 회원가입]을<br>선택합니다.</li><li>인증서를 선택하고<br>암호를 입력합니다.</li></ol>
+      <div class="pz-shot"><img class="framed" src="시연자료/penz_html/07.png" alt="나이스 ID 입력 화면"></div>
+    </div>
+  </div>
+  <div class="pz-src">화면: 교육디지털원패스 공식 사이트 / 인증 절차: 경기도교육청 공식 안내</div>
+  <aside class="notes">Penz 가입 안내 7장 (2차 발표 원본).</aside>
+</section>
+<section class="slide pz">
+  <div class="head"><div class="kicker">01 교육디지털원패스</div><h2 class="title">원패스 회원정보 등록과 가입 완료</h2></div>
+  <div class="body">
+    <div class="pz-lead">인증 후 회원정보를 입력합니다.</div>
+    <div class="cards">
+      <div class="card"><div class="t key">비밀번호 설정</div><div class="d">원패스에서 사용할<br>비밀번호를 등록합니다.</div></div>
+      <div class="card"><div class="t key">이메일 등록</div><div class="d">이메일을 입력하고<br>화면 안내에 따라 등록합니다.</div></div>
+    </div>
+    <div class="pz-call">가입 완료를 확인한 뒤 penZ로 이동합니다.</div>
+  </div>
+  <aside class="notes">Penz 가입 안내 8장 (2차 발표 원본).</aside>
+</section>
+<section class="slide pz">
+  <div class="head"><div class="kicker">02 penZ 회원가입</div><h2 class="title">penZ 회원가입 시작</h2></div>
+  <div class="body">
+    <div class="pz-2">
+      <div class="pz-text">
+        <a class="pz-url" href="https://www.penz.kr/" target="_blank" rel="noopener">www.penz.kr</a>
+        <div class="pz-sub key">처음 가입하는 선생님</div>
+        <div class="pz-say">첫 화면 아래의<br>[회원가입]을 선택합니다.</div>
+        <div class="pz-hint">이미 가입한 선생님은<br>교육디지털원패스로 로그인합니다.</div>
+      </div>
+      <div class="pz-shot"><img class="framed" src="시연자료/penz_html/09.png" alt="penZ 첫 화면"></div>
+    </div>
+  </div>
+  <div class="pz-src">화면: penZ 공식 사이트</div>
+  <aside class="notes">Penz 가입 안내 9장 (2차 발표 원본).</aside>
+</section>
+<section class="slide pz">
+  <div class="head"><div class="kicker">02 penZ 회원가입</div><h2 class="title">약관 확인과 교직원 유형 선택</h2></div>
+  <div class="body">
+    <div class="pz-pair">
+      <div><div class="pz-cap">1. [상세보기]에서 내용 확인 후 동의</div><div class="pz-shot"><img class="framed" src="시연자료/penz_html/10a.png" alt="약관 동의 화면"></div></div>
+      <div><div class="pz-cap">2. [교직원] 선택</div><div class="pz-shot"><img class="framed" src="시연자료/penz_html/10b.png" alt="가입 유형 교직원 선택"></div></div>
+    </div>
+    <div class="pz-call">약관 동의 후 가입 유형 선택 화면이 나타납니다.</div>
+  </div>
+  <div class="pz-src">화면: 펜즈 활용 사용자 매뉴얼 8쪽</div>
+  <aside class="notes">Penz 가입 안내 10장 (2차 발표 원본).</aside>
+</section>
+<section class="slide pz">
+  <div class="head"><div class="kicker">02 penZ 회원가입</div><h2 class="title">원패스 회원정보 불러오기</h2></div>
+  <div class="body">
+    <div class="pz-2 pz-wide">
+      <div class="pz-shot"><img class="framed" src="시연자료/penz_html/11.png" alt="교육디지털원패스 본인인증 화면"></div>
+      <ol class="pz-ol"><li>[회원정보 불러오기]를<br>선택합니다.</li><li>원패스에 교직원으로<br>로그인합니다.</li><li>penZ로 돌아와<br>[다음]을 선택합니다.</li></ol>
+    </div>
+  </div>
+  <div class="pz-src">화면: 펜즈 활용 사용자 매뉴얼 10쪽</div>
+  <aside class="notes">Penz 가입 안내 11장 (2차 발표 원본).</aside>
+</section>
+<section class="slide pz">
+  <div class="head"><div class="kicker">02 penZ 회원가입</div><h2 class="title">자동으로 불러온 회원정보 확인</h2></div>
+  <div class="body">
+    <div class="pz-2 pz-tall">
+      <div class="pz-text">
+        <ol class="pz-ol"><li>이름과 소속·학교 정보가<br>본인 정보인지 확인합니다.</li><li>추가 입력 항목은<br>화면 안내에 따라 작성합니다.</li><li>확인을 마치면<br>[회원가입]을 선택합니다.</li></ol>
+        <div class="pz-call left">ID가 중복되면 활성화된 입력란에서<br>사용할 ID를 입력합니다.</div>
+      </div>
+      <div class="pz-shot"><img class="framed" src="시연자료/penz_html/12.png" alt="회원정보 등록 화면"></div>
+    </div>
+  </div>
+  <div class="pz-src">화면: 펜즈 활용 사용자 매뉴얼 12쪽</div>
+  <aside class="notes">Penz 가입 안내 12장 (2차 발표 원본).</aside>
+</section>
+<section class="slide pz">
+  <div class="head"><div class="kicker">02 penZ 회원가입</div><h2 class="title">penZ 회원가입 완료 확인</h2></div>
+  <div class="body">
+    <div class="pz-lead">가입한 계정 정보를 확인합니다.</div>
+    <div class="cards">
+      <div class="card"><div class="t key">penZ 아이디</div><div class="d">완료 화면에 표시된<br>본인의 아이디를 확인합니다.</div></div>
+      <div class="card"><div class="t key">로그인</div><div class="d">로그인이 필요하면<br>[교육디지털원패스]를 선택합니다.</div></div>
+    </div>
+    <div class="pz-call">이제 메인 화면에서 클라우드 가입을 진행합니다.</div>
+  </div>
+  <aside class="notes">Penz 가입 안내 13장 (2차 발표 원본).</aside>
+</section>
+<section class="slide pz">
+  <div class="head"><div class="kicker">03 penZ 클라우드 가입</div><h2 class="title">Google 클라우드 가입하기</h2></div>
+  <div class="body">
+    <div class="pz-2">
+      <div class="pz-text">
+        <div class="pz-sub key">penZ 메인 화면</div>
+        <div class="pz-say">[교육용 클라우드 서비스] 영역에서<br>구글 워크스페이스의 [가입하기]를<br>선택합니다.</div>
+      </div>
+      <div class="pz-shot"><img class="framed" src="시연자료/penz_html/14.png" alt="교육용 클라우드 서비스 영역"></div>
+    </div>
+    <div class="pz-call">Google 가입으로 Canva 계정도 함께 준비됩니다.</div>
+  </div>
+  <div class="pz-src">화면: 펜즈 활용 사용자 매뉴얼 14쪽 / 계정 자동 생성: 17쪽</div>
+  <aside class="notes">Penz 가입 안내 14장 (2차 발표 원본).</aside>
+</section>
+<section class="slide pz">
+  <div class="head"><div class="kicker">03 penZ 클라우드 가입</div><h2 class="title">클라우드 이용 약관 확인</h2></div>
+  <div class="body">
+    <div class="pz-2">
+      <div class="pz-text">
+        <div class="pz-say b">각 항목의 내용을 확인한 뒤<br>본인이 동의 여부를 선택합니다.</div>
+        <div class="pz-chip">개인정보 제공 관련 동의</div>
+        <div class="pz-chip">개인정보 국외이전 동의</div>
+      </div>
+      <div class="pz-shot"><img class="framed" src="시연자료/penz_html/15.png" alt="구글 워크스페이스 가입 안내 약관 화면"></div>
+    </div>
+  </div>
+  <div class="pz-src">화면: 펜즈 활용 사용자 매뉴얼 17쪽. 동의하지 않으면 클라우드 사용이 제한됩니다.</div>
+  <aside class="notes">Penz 가입 안내 15장 (2차 발표 원본).</aside>
+</section>
+<section class="slide pz">
+  <div class="head"><div class="kicker">03 penZ 클라우드 가입</div><h2 class="title">클라우드 아이디와 비밀번호 설정</h2></div>
+  <div class="body">
+    <div class="pz-idbox"><span class="pz-idk">자동 생성되는 아이디</span><span class="pz-id">포털아이디@penz.kr</span></div>
+    <div class="pz-2">
+      <ol class="pz-ol"><li>클라우드에서 사용할 비밀번호를<br>입력하고 한 번 더 확인합니다.</li><li>[클라우드 가입]을 선택합니다.</li></ol>
+      <div class="pz-shot"><img class="framed" src="시연자료/penz_html/16.png" alt="클라우드 비밀번호 입력 화면"></div>
+    </div>
+  </div>
+  <div class="pz-src">화면: 펜즈 활용 사용자 매뉴얼 17쪽</div>
+  <aside class="notes">Penz 가입 안내 16장 (2차 발표 원본).</aside>
+</section>
+<section class="slide recap pz-recap">
+  <div class="head"><div class="kicker">계정 준비</div><h2 class="title">가입 완료 점검</h2></div>
+  <div class="body">
+    <ol>
+      <li><span>교육디지털원패스 교직원 가입을 완료했나요?</span></li>
+      <li><span>penZ 회원가입과 로그인을 확인했나요?</span></li>
+      <li><span>Google 클라우드 가입을 완료했나요?</span></li>
+      <li><span>본인의 @penz.kr 계정을 확인했나요?</span></li>
+    </ol>
+    <div class="next-box">클라우드 가입까지 마치면<br><b>오늘의 계정 준비</b>가<br>끝납니다.</div>
+  </div>
+  <aside class="notes">Penz 가입 안내 17장 (2차 발표 원본).</aside>
+</section>
 
 <!-- 7. 1단계: 소스 넣기 -->
 <section class="slide steps">
