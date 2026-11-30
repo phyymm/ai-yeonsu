@@ -203,13 +203,15 @@ aside.notes { display: none; }
 .flow .st .t { font-size: 23pt; }
 .flow .st { flex: 1 1 0; min-width: 0; }
 .steps:not(.with-prompt) .flow .st .d { font-size: 19pt; }
-.keys[style*="--n:4"] .k .word { font-size: 50pt; }
+.keys[style*="--n:4"] .k .word { font-size: 44pt; white-space: nowrap; }
 .slide.full img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .qr-box { justify-self: center; display: grid; justify-items: center; gap: 14px; }
 .qr-box::before { content: ""; grid-area: 1 / 1; width: 280px; height: 280px; border-radius: 18px; background: var(--key-soft); }
 .qr-box img { grid-area: 1 / 1; width: 260px; height: 260px; align-self: center; }
 .qr-url { font-size: 18pt; font-weight: 700; color: var(--key); text-decoration: none; white-space: nowrap; }
 a.qr-url:hover { text-decoration: underline; }
+.slide.full .img-note { position: absolute; z-index: 2; font-size: 22px; line-height: 1.3; color: #333; white-space: nowrap; }
+.slide.full .img-note b { color: #EF4444; font-weight: 800; }
 .overview .body { display: flex; align-items: center; }
 .overview .keys { height: auto; width: 100%; }
 .overview .keys .k .word { margin: 40px 0 12px; }
@@ -336,7 +338,7 @@ body.grid-view .deck-nav { display: none; }
   <div class="head">
     <div class="kicker">2026년 찾아가는 A+++ 디지털 교육 역량 강화 직무연수</div>
     <h1 class="title">지도서 한 단원,<br>한 시간이면<br>어디까지 만들까?</h1>
-    <p class="sub">AI 오디오 → 슬라이드 → 캔바 수정 → 1분 쇼츠</p>
+    <p class="sub">AI 오디오 → 슬라이드 → 매직레이어 → 60초 숏츠</p>
     <div class="rule"></div>
     <div class="who">강사 이도엽 (데레사여자고등학교)</div>
   </div>
@@ -388,8 +390,8 @@ T 키로 60분 타이머 시작.</aside>
     <div class="keys all" style="--n:4">
       <div class="k"><div class="no">1단계</div><div class="word">AI 오디오</div><div class="hint">수업 구조 잡기</div></div>
       <div class="k"><div class="no">2단계</div><div class="word">슬라이드</div><div class="hint">수업 자료 만들기</div></div>
-      <div class="k"><div class="no">3단계</div><div class="word">캔바</div><div class="hint">수업 자료 고치기</div></div>
-      <div class="k"><div class="no">4단계</div><div class="word">영상</div><div class="hint">1분 쇼츠 만들기</div></div>
+      <div class="k"><div class="no">3단계</div><div class="word">매직레이어</div><div class="hint">수업 자료 고치기</div></div>
+      <div class="k"><div class="no">4단계</div><div class="word">60초 숏츠</div><div class="hint">마무리 영상 만들기</div></div>
     </div>
   </div>
   <aside class="notes">단어만 읽는다. 오디오를 글로 바꾸기와 내 지식을 소스로는 중간에 시연으로, 4단계 영상은 강사가 만들어 보여 준다. 프롬프트는 장마다 복사 버튼이 있다고 말한다.</aside>
@@ -425,7 +427,7 @@ T 키로 60분 타이머 시작.</aside>
 </section>
 
 <!-- 6. Penz 가입 안내: 2차 발표(레드화이트) 4~17장을 그대로 그림으로 -->
-<section class="slide full"><img src="시연자료/penz/가입_04.png" alt="Penz 가입 안내 4"><div class="link-bar"><a class="link-btn" href="https://edupass.neisplus.kr/nxuiPtl/index.html" target="_blank" rel="noopener">교육디지털원패스 ↗</a><a class="link-btn" href="https://www.penz.kr/" target="_blank" rel="noopener">Penz ↗</a></div><aside class="notes">0:03 가입 권유(3분). 미리 가입하신 분이 많으면 4·5장만 보고 넘어간다. 나머지는 G(전체 보기)로 건너뛸 수 있다.</aside></section>
+<section class="slide full"><img src="시연자료/penz/가입_04.png" alt="Penz 가입 안내 4"><div class="img-note" style="left:208px;top:434px">Gemini 4 Hydrogen · <b>Gemini 4 Neon</b></div><div class="link-bar"><a class="link-btn" href="https://edupass.neisplus.kr/nxuiPtl/index.html" target="_blank" rel="noopener">교육디지털원패스 ↗</a><a class="link-btn" href="https://www.penz.kr/" target="_blank" rel="noopener">Penz ↗</a></div><aside class="notes">0:03 가입 권유(3분). 미리 가입하신 분이 많으면 4·5장만 보고 넘어간다. 나머지는 G(전체 보기)로 건너뛸 수 있다.</aside></section>
 <section class="slide full"><img src="시연자료/penz/가입_05.png" alt="Penz 가입 안내 5"><aside class="notes">Penz 가입 안내 5장 (2차 발표 원본).</aside></section>
 <section class="slide full"><img src="시연자료/penz/가입_06.png" alt="Penz 가입 안내 6"><aside class="notes">Penz 가입 안내 6장 (2차 발표 원본).</aside></section>
 <section class="slide full"><img src="시연자료/penz/가입_07.png" alt="Penz 가입 안내 7"><aside class="notes">Penz 가입 안내 7장 (2차 발표 원본).</aside></section>
@@ -443,7 +445,7 @@ T 키로 60분 타이머 시작.</aside>
 <!-- 7. 1단계: 소스 넣기 -->
 <section class="slide steps">
   <div class="head">
-    <div class="kicker">1단계 · 오디오</div>
+    <div class="kicker">1단계 · AI 오디오</div>
     <h2 class="title">내 과목 파일을 소스로 넣는다</h2>
   </div>
   <div class="body">
@@ -488,7 +490,7 @@ T 키로 60분 타이머 시작.</aside>
 <!-- 9. 1단계: 오디오 생성 -->
 <section class="slide steps has-band with-prompt">
   <div class="head">
-    <div class="kicker">1단계 · 오디오</div>
+    <div class="kicker">1단계 · AI 오디오</div>
     <h2 class="title">AI 오디오 오버뷰 만들기</h2>
   </div>
   <div class="body">
@@ -648,7 +650,7 @@ T 키로 60분 타이머 시작.</aside>
 <!-- 16. 4단계: 캔바 -->
 <section class="slide steps has-band">
   <div class="head">
-    <div class="kicker">3단계 · 캔바</div>
+    <div class="kicker">3단계 · 매직레이어</div>
     <h2 class="title">PDF를 통째로 올려 내 말로 고친다</h2>
   </div>
   <div class="body">
@@ -670,7 +672,7 @@ T 키로 60분 타이머 시작.</aside>
 <!-- 17. 시연: 숏츠 흐름 + 프롬프트 -->
 <section class="slide steps with-prompt shorts-tight">
   <div class="head">
-    <div class="kicker">4단계 · 영상</div>
+    <div class="kicker">4단계 · 60초 숏츠</div>
     <h2 class="title">대본 → 짧은 영상</h2>
   </div>
   <div class="body">
@@ -708,7 +710,7 @@ T 키로 60분 타이머 시작.</aside>
 <!-- 18. 시연: 완성 숏츠 -->
 <section class="slide point">
   <div class="head">
-    <div class="kicker">4단계 · 영상</div>
+    <div class="kicker">4단계 · 60초 숏츠</div>
     <h2 class="title">수업을 마무리하는 1분 영상</h2>
   </div>
   <div class="body">
